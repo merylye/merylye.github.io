@@ -1,0 +1,31 @@
+{% comment %} Tags with counts, then archive by year. include.open_year: year expanded. include.current_tag {% endcomment %}
+<section>
+  <h2>Tags</h2>
+  <ul class="tags">
+    {% for t in site.data.blog_tags %}
+      {% assign posts_for = site.tags[t] %}
+      {% if posts_for %}
+        <li><a class="tag-link" href="{{ t | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}"{% if include.current_tag == t %} aria-current="page"{% endif %}>#{{ t }} <span class="count">{{ posts_for.size }}</span></a></li>
+      {% endif %}
+    {% endfor %}
+    {% for pair in site.tags %}
+      {% unless site.data.blog_tags contains pair[0] %}
+        <li><a class="tag-link" href="{{ pair[0] | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}"{% if include.current_tag == pair[0] %} aria-current="page"{% endif %}>#{{ pair[0] }} <span class="count">{{ pair[1].size }}</span></a></li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</section>
+<section class="archive">
+  <h2>Archive</h2>
+  {% assign by_year = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+  {% for y in by_year %}
+    <details{% if y.name == include.open_year %} open{% endif %}>
+      <summary>{{ y.name }} <span>({{ y.items.size }})</span></summary>
+      <ul>
+        {% for p in y.items %}
+          <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</section>

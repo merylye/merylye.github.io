@@ -1,0 +1,16 @@
+<script>
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.abstract, button.more-authors");
+    if (!b) return;
+    if (b.classList.contains("abstract")) {
+      var box = document.getElementById(b.getAttribute("aria-controls"));
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      box.hidden = open;
+    } else {
+      var list = document.getElementById("more-" + b.dataset.more);
+      list.hidden = false;
+      b.remove();
+    }
+  });
+</script>
