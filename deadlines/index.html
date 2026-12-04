@@ -77,6 +77,8 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 .cd-link{font:inherit;font-size:13px;background:none;border:0;color:var(--color-fg-muted);text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:32px}
 .cd-sort{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .cd-sort select{font-size:14px}
+.cd-tznote{margin:8px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd td.date .t{display:block;color:var(--color-fg-muted);font-size:12px}
 .cd td.track{color:var(--color-fg-muted);white-space:nowrap;font-size:13px}
 .cd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg);max-width:72ch}
 </style>
@@ -118,6 +120,21 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   };
   window.dash = dash;
   window.nz = function (v) { return v === undefined || v === null ? Infinity : v; };
+  // Deadlines are 11:59 pm Anywhere on Earth (UTC-12) on the listed date.
+  window.cdDue = function (s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59) + 12 * 3600e3 : NaN;
+  };
+  function validTZ(tz) { try { new Intl.DateTimeFormat('en-US', {timeZone: tz}); return !!tz; } catch (e) { return false; } }
+  window.cdDetectedTZ = function () { var tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} return validTZ(tz) ? tz : 'America/New_York'; };
+  window.cdTZ = function () { var want = params.tz || 'auto'; if (want === 'auto') return window.cdDetectedTZ(); return validTZ(want) ? want : 'America/New_York'; };
+  window.cdDayIndex = function (ms, tz) {
+    var parts = new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric'}).formatToParts(new Date(ms));
+    var o = {}; parts.forEach(function (x) { o[x.type] = +x.value; });
+    return Math.round(Date.UTC(o.year, o.month - 1, o.day) / 864e5);
+  };
+  window.cdFmtDueDate = function (s) { var t = window.cdDue(s); return isNaN(t) ? (s || '') : new Intl.DateTimeFormat('en-US', {timeZone: window.cdTZ(), month: 'short', day: 'numeric', year: 'numeric'}).format(new Date(t)); };
+  window.cdFmtDueTime = function (s) { var t = window.cdDue(s); return isNaN(t) ? '' : new Intl.DateTimeFormat('en-US', {timeZone: window.cdTZ(), hour: 'numeric', minute: '2-digit', timeZoneName: 'short'}).format(new Date(t)); };
   function parse(text) {
     return d3.csvParse(text, function (r) { for (var k in r) if (r[k] === '') r[k] = null; return r; });
   }
@@ -146,7 +163,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 <div class="cd">
   <header id="summary">
     <h1 class="cd-title">Conference deadlines</h1>
-    <p class="cd-lede">Next up is <b data-draw="next-name" data-source="upcoming" data-field="label" data-row="0">—</b>, due <span data-draw="next-date" data-source="upcoming" data-field="date" data-row="0">—</span>, in <b data-draw="next-days" data-source="upcoming" data-field="days_left" data-row="0">—</b> days.</p>
+    <p class="cd-lede">Next up is <b data-draw="next-name" data-source="upcoming" data-field="label" data-row="0">—</b>, due <span data-draw="next-date" data-source="upcoming" data-field="date" data-row="0">—</span>, in <b data-draw="next-days" data-source="upcoming" data-field="days_left" data-row="0">—</b> <span data-draw="next-unit">days</span>.</p>
     <div class="cd-tiles">
       <div class="cd-tile" id="tile-30"><span class="n" data-draw="in30" data-source="counts" data-field="in30" data-row="0">—</span><span class="l">Deadlines in the next 30 days</span></div>
       <div class="cd-tile" id="tile-90"><span class="n" data-draw="in90" data-source="counts" data-field="in90" data-row="0">—</span><span class="l">Deadlines in the next 90 days</span></div>
@@ -176,6 +193,10 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
         <option value="status">Status (confirmed first)</option>
       </select>
     </label>
+    <label class="cd-sort" id="tz-control">Time zone
+      <select class="dash-select" id="tz-select" aria-label="Time zone"></select>
+    </label>
+    <p class="cd-tznote" id="tz-note">Deadlines are 11:59 pm Anywhere on Earth (AoE) on the listed day, converted here to the time zone you pick.</p>
   </header>
 
   <section id="timeline">
@@ -196,7 +217,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     <h2>Upcoming, soonest first</h2>
     <div class="cd-scroll">
       <table data-source="upcoming" data-row-key="id">
-        <thead><tr><th data-field="date">Date</th><th class="num" data-field="days_left">Days left</th><th data-field="venue">Venue</th><th data-field="milestone">Deadline</th><th data-field="track">Track</th><th data-field="status">Status</th><th data-field="note">Notes</th></tr></thead>
+        <thead><tr><th data-field="date">Due</th><th class="num" data-field="days_left">Days left</th><th data-field="venue">Venue</th><th data-field="milestone">Deadline</th><th data-field="track">Track</th><th data-field="status">Status</th><th data-field="note">Notes</th></tr></thead>
         <tbody data-draw="up-rows"></tbody>
       </table>
     </div>
@@ -222,7 +243,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     </div>
   </details>
 
-  <p class="cd-foot">Deadlines are 11:59 pm Anywhere on Earth unless the venue says otherwise. Estimates repeat the previous cycle's date and should be replaced once each call for papers is out.</p>
+  <p class="cd-foot">Deadlines are 11:59 pm Anywhere on Earth unless the venue says otherwise, shown in the time zone you pick above. Estimates repeat the previous cycle's date and should be replaced once each call for papers is out.</p>
 </div>
 <footer class="site-foot">
   <p>Dates last checked against each venue's site on Dec 4, 2026. "Reported" dates come from secondary sites; "Estimate" dates repeat the previous cycle. Always confirm on the venue's own call for papers before planning around a date.</p>
@@ -240,13 +261,13 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     inputs: ['deadlines'],
     fn: (deadlines) => {
       const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
-      const n = new Date(); const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
-      return deadlines.filter((r) => r.date && !hidden.includes(r.venue)).map((r) => {
+      const tz = window.cdTZ(); const now = Date.now(); const today = window.cdDayIndex(now, tz);
+      return deadlines.filter((r) => r.date && !hidden.includes(r.venue) && window.cdDue(r.date) > now).map((r) => {
         const m = r.milestone || '';
         const ml = /^[A-Z]/.test(m) && !/[A-Z]/.test(m.slice(1).replace(/\(.*\)/g, '')) ? m[0].toLowerCase() + m.slice(1) : m;
         return {id: r.id, venue: r.venue, edition: r.edition, track: r.track || '', milestone: m, date: r.date, status: r.status, note: r.note || '', link: r.link || '', where_when: r.where_when || '',
-          label: r.edition + ' ' + ml, days_left: Math.round((Date.parse(r.date) - today) / 864e5)};
-      }).filter((r) => r.days_left >= 0).sort((a, b) => a.days_left - b.days_left);
+          label: r.edition + ' ' + ml, due: window.cdDue(r.date), days_left: window.cdDayIndex(window.cdDue(r.date), tz) - today};
+      }).sort((a, b) => a.due - b.due);
     }
   });
 
@@ -255,9 +276,9 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     description: 'Deadlines before today, most recent first.',
     inputs: ['deadlines'],
     fn: (deadlines) => {
-      const n = new Date(); const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+      const now = Date.now();
       const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
-      return deadlines.filter((r) => r.date && Date.parse(r.date) < today && !hidden.includes(r.venue))
+      return deadlines.filter((r) => r.date && window.cdDue(r.date) <= now && !hidden.includes(r.venue))
         .map((r) => ({id: r.id, venue: r.venue, edition: r.edition, track: r.track || '', milestone: r.milestone, date: r.date, status: r.status, note: r.note || '', link: r.link || ''}))
         .sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -275,9 +296,9 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     description: 'For the conferences shown: how many deadlines fall in the next 30 and 90 days, and how many upcoming dates are not yet confirmed.',
     inputs: ['deadlines'],
     fn: (deadlines) => {
-      const n = new Date(); const today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+      const tz = window.cdTZ(); const now = Date.now(); const today = window.cdDayIndex(now, tz);
       const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
-      const up = deadlines.filter((r) => r.date && !hidden.includes(r.venue)).map((r) => ({s: r.status, d: Math.round((Date.parse(r.date) - today) / 864e5)})).filter((r) => r.d >= 0);
+      const up = deadlines.filter((r) => r.date && !hidden.includes(r.venue) && window.cdDue(r.date) > now).map((r) => ({s: r.status, d: window.cdDayIndex(window.cdDue(r.date), tz) - today}));
       return [{in30: up.filter((r) => r.d <= 30).length, in90: up.filter((r) => r.d <= 90).length, unconfirmed: up.filter((r) => r.s !== 'Confirmed').length}];
     }
   });
@@ -303,6 +324,16 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   document.querySelectorAll('#venues-all').forEach((b) => b.addEventListener('click', () => setHidden(new Set())));
   document.querySelectorAll('#venues-none').forEach((b) => b.addEventListener('click', () => setHidden(new Set(allVenues()))));
   const sortKey = () => { const v = dash.params().sort; return ['date', 'venue', 'conference', 'track', 'status'].includes(v) ? v : 'date'; };
+  const TZS = [['America/New_York', 'Eastern (New York)'], ['America/Chicago', 'Central (Chicago)'], ['America/Denver', 'Mountain (Denver)'],
+    ['America/Los_Angeles', 'Pacific (Los Angeles)'], ['Europe/London', 'London'], ['Europe/Paris', 'Central Europe (Paris)'], ['Asia/Kolkata', 'India (Kolkata)'],
+    ['Asia/Shanghai', 'China (Shanghai)'], ['Asia/Seoul', 'Korea (Seoul)'], ['Asia/Tokyo', 'Japan (Tokyo)'], ['Australia/Sydney', 'Sydney'], ['UTC', 'UTC'], ['Etc/GMT+12', 'Anywhere on Earth (AoE)']];
+  document.querySelectorAll('#tz-select').forEach((sel) => {
+    const det = window.cdDetectedTZ();
+    sel.replaceChildren(new Option('Your computer (' + det.replace(/_/g, ' ') + ')', 'auto'), ...TZS.map((z) => new Option(z[1], z[0])));
+    const cur = dash.params().tz || 'auto';
+    sel.value = [...sel.options].some((o) => o.value === cur) ? cur : 'auto';
+    sel.addEventListener('change', () => dash.setParams({tz: sel.value}));
+  });
   document.querySelectorAll('#sort-by').forEach((sel) => {
     sel.value = sortKey();
     sel.addEventListener('change', () => dash.setParams({sort: sel.value}));
@@ -337,8 +368,9 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     el.textContent = r ? (f ? f(r[field]) : String(r[field])) : '—';
   };
   dash.draw('next-name', one('upcoming', 'label'));
-  dash.draw('next-date', one('upcoming', 'date', fmtDate));
+  dash.draw('next-date', one('upcoming', 'date', (d) => window.cdFmtDueDate(d) + ' at ' + window.cdFmtDueTime(d)));
   dash.draw('next-days', one('upcoming', 'days_left'));
+  dash.draw('next-unit', (el) => { const s = dash.data('upcoming'); el.textContent = s.status === 'ok' && s.data[0] && s.data[0].days_left === 1 ? 'day' : 'days'; });
   dash.draw('in30', one('counts', 'in30'));
   dash.draw('in90', one('counts', 'in90'));
   dash.draw('unconfirmed', one('counts', 'unconfirmed'));
@@ -356,6 +388,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     }));
   });
 
+  const dueCell = (d) => { const c = document.createElement('td'); c.className = 'date'; c.append(window.cdFmtDueDate(d)); const t = document.createElement('span'); t.className = 't'; t.textContent = window.cdFmtDueTime(d); c.append(t); return c; };
   const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
   const venueCell = (r) => {
     const c = document.createElement('td'); const u = safeLink(r.link);
@@ -376,13 +409,13 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 
   dash.draw('up-rows', table('upcoming', 7, (tr, r) => {
     if (r.days_left <= 30) tr.className = 'soon';
-    tr.append(td(fmtDate(r.date), 'date'), td(String(r.days_left), 'num'), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
+    tr.append(dueCell(r.date), td(String(r.days_left), 'num'), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
   }, true));
   dash.draw('rolling-rows', table('rolling', 3, (tr, r) => {
     tr.append(venueCell(r), td(r.milestone), td(r.note, 'note'));
   }));
   dash.draw('past-rows', table('passed', 6, (tr, r) => {
-    tr.append(td(fmtDate(r.date), 'date'), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
+    tr.append(dueCell(r.date), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
   }, true));
 
   dash.draw('timeline', (el) => {
@@ -438,8 +471,9 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
       tip.selectAll('*').remove();
       tip.append('div').append('b').text(r.edition + ' · ' + r.milestone);
       tip.append('div').attr('class', 'm').text(r.track);
-      const days = Math.round((r.t - today) / 864e5);
-      tip.append('div').text(fmt(r.t) + (days >= 0 ? ` · in ${days} days` : ' · passed'));
+      const due = window.cdDue(r.date); const tzN = window.cdTZ();
+      const days = window.cdDayIndex(due, tzN) - window.cdDayIndex(Date.now(), tzN);
+      tip.append('div').text(window.cdFmtDueDate(r.date) + ', ' + window.cdFmtDueTime(r.date) + (due > Date.now() ? ` · in ${days} days` : ' · passed'));
       tip.append('div').attr('class', 'm').text(r.status + (r.where_when && r.where_when !== 'TBA' ? ' · ' + r.where_when : ''));
       if (r.note) tip.append('div').attr('class', 'm').text(r.note);
       const [mx, my] = d3.pointer(ev, el);
