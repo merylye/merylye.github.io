@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Past deadlines · Meryl Ye</title>
 <meta name="description" content="Submission deadlines and conference dates for HCI, NLP, ML and computational social science venues, tracked by Meryl Ye.">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --color-fg:#1c1c1e;--color-fg-muted:#5d5f63;--color-bg:#ffffff;--color-panel:#f6f6f3;--color-border-line:#e2e2de;
 --color-ok:#1d7448;--color-warn:#9a5600;--color-bad:#b3261e;
 --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -16,12 +18,6 @@
 --cds-chart-grid:#ebebe8;--cds-chart-axis:#c8c8c4;--cds-chart-reference:#8b8b87;--cds-text-secondary:#5d5f63;
 --cds-surface-popover:#ffffff;--cds-border:#d9d9d5;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);
 --s0:#2b62d9;--s1:#c96d00;--s2:#6b7280}
-@media (prefers-color-scheme:dark){:root{
---color-fg:#ececea;--color-fg-muted:#a4a6aa;--color-bg:#151517;--color-panel:#1f1f22;--color-border-line:#333337;
---color-ok:#5fc48d;--color-warn:#e0a548;--color-bad:#f08a80;
---cds-chart-grid:#2a2a2e;--cds-chart-axis:#45454a;--cds-chart-reference:#8b8b90;--cds-text-secondary:#a4a6aa;
---cds-surface-popover:#242428;--cds-border:#3a3a3f;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);
---s0:#6d9bff;--s1:#f0a040;--s2:#9aa1ad}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans);overflow-x:clip}
 .page{max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 48px}
@@ -108,6 +104,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 .cal-empty{color:var(--color-fg-muted);padding:16px 0}
 .cd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg);max-width:72ch}
 </style>
+<link rel="stylesheet" href="/assets/css/deadlines.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
 (function () {
@@ -183,9 +180,89 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 })();
 </script>
 </head>
-<body>
+<body class="deadlines-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/">
+      <img src="/assets/img/logo.png" alt="Meryl Ye, home" width="56" height="56">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">about</a>
+      
+        
+          <a href="/research/">research</a>
+        
+      
+        
+          <a href="/writing/">public writing</a>
+        
+      
+        
+          <a href="/mentorship/">mentorship</a>
+        
+      
+        
+          
+          
+          
+          <details class="dropdown is-current">
+            <summary>more</summary>
+            <ul class="dropdown-menu">
+              
+                
+                  <li><a href="/blog/">blog</a></li>
+                
+              
+                
+                  <li><hr></li>
+                
+              
+                
+                  <li><a href="/deadlines/">conference deadlines</a></li>
+                
+              
+                
+                  <li><hr></li>
+                
+              
+                
+                  <li><a href="/other/">other</a></li>
+                
+              
+                
+                  <li><hr></li>
+                
+              
+                
+                  <li><a href="/driving/">driving</a></li>
+                
+              
+            </ul>
+          </details>
+        
+      
+    </nav>
+  </div>
+</header>
+<script>
+  // Close the "more" menu when clicking elsewhere or pressing Escape.
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.dropdown[open]").forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll("details.dropdown[open]").forEach(function (d) {
+      d.removeAttribute("open");
+      d.querySelector("summary").focus();
+    });
+  });
+</script>
+
 <div class="page">
-<div class="topbar"><a href="https://merylye.github.io/">← Meryl Ye</a><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/">Upcoming</a><a href="/deadlines/calendar/">Calendar</a><a href="/deadlines/past/" aria-current="page">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
+<div class="topbar"><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/">Upcoming</a><a href="/deadlines/calendar/">Calendar</a><a href="/deadlines/past/" aria-current="page">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
 <div class="cd">
   <header id="summary">
     <h1 class="cd-title">Past deadlines</h1>
@@ -512,5 +589,143 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 }
 window.cdStart();
 </script>
+<footer class="site-footer">
+  <div class="wrap">© Copyright 2026 Meryl Ye. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
+</div>
+</footer>
+
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT8RP8QD69"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-ZT8RP8QD69");
+  </script>
+  
+<script>
+  (function () {
+    if (typeof gtag !== "function") return;
+
+    var PAGE_TYPE = "page";
+    var PAGE_TITLE = "";
+    var send = function (name, params) {
+      try {
+        gtag("event", name, params || {});
+      } catch (e) {}
+    };
+
+    // ---- outbound links, PDF downloads, paper abstracts ----
+    document.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a, button") : null;
+        if (!a) return;
+
+        // Expanding a paper's abstract on the research page.
+        if (a.classList && a.classList.contains("abstract")) {
+          var li = a.closest("li");
+          var t = li && li.querySelector(".title");
+          send("abstract_open", { paper: t ? t.textContent.trim().slice(0, 100) : "unknown" });
+          return;
+        }
+
+        var href = a.getAttribute("href") || "";
+        if (!href) return;
+
+        if (href.toLowerCase().indexOf(".pdf") !== -1) {
+          send("file_download", { file_name: href.split("/").pop() });
+          return;
+        }
+
+        if (/^https?:\/\//i.test(href) && a.hostname && a.hostname !== location.hostname) {
+          send("outbound_click", { link_domain: a.hostname, link_url: href.slice(0, 200) });
+        }
+      },
+      true
+    );
+
+    if (PAGE_TYPE !== "post") return;
+
+    // ---- how far down the post people get ----
+    var article = document.querySelector(".post");
+    if (!article) return;
+
+    var marks = [25, 50, 75, 100];
+    var fired = {};
+    var ticking = false;
+
+    var checkDepth = function () {
+      ticking = false;
+      var rect = article.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      if (total <= 0) {
+        // Post fits on one screen; treat as fully read.
+        if (!fired[100]) {
+          fired[100] = 1;
+          send("read_100", { post: PAGE_TITLE });
+        }
+        return;
+      }
+      var pct = Math.min(100, Math.max(0, Math.round((-rect.top / total) * 100)));
+      for (var i = 0; i < marks.length; i++) {
+        var m = marks[i];
+        if (pct >= m && !fired[m]) {
+          fired[m] = 1;
+          send("read_" + m, { post: PAGE_TITLE, depth: m });
+        }
+      }
+    };
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(checkDepth);
+        }
+      },
+      { passive: true }
+    );
+    checkDepth();
+
+    // ---- engaged time on the post, counted only while the tab is visible ----
+    var engaged = 0;
+    var since = document.visibilityState === "visible" ? Date.now() : null;
+    var reported = false;
+
+    var accrue = function () {
+      if (since !== null) {
+        engaged += Date.now() - since;
+        since = null;
+      }
+    };
+
+    var report = function () {
+      if (reported) return;
+      accrue();
+      var secs = Math.round(engaged / 1000);
+      if (secs < 5) return; // ignore bounces
+      reported = true;
+      // Bucketed so the dashboard can chart it without custom dimensions.
+      var bucket = secs < 30 ? "under_30s" : secs < 120 ? "30s_2m" : secs < 300 ? "2m_5m" : "over_5m";
+      send("read_time_" + bucket, { post: PAGE_TITLE, seconds: secs });
+    };
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        if (since === null) since = Date.now();
+      } else {
+        report();
+      }
+    });
+    window.addEventListener("pagehide", report);
+  })();
+</script>
+
+
+
 </body>
 </html>
