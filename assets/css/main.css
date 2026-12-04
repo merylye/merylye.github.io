@@ -718,3 +718,13 @@ ol.bibliography > li {
 .tag-link .count {
   color: var(--muted);
 }
+
+/* "See what this includes" on the About page: plain text, same size as the bio */
+.home-body details {
+  border-top: 0;
+  padding-top: 0;
+}
+.home-body summary {
+  font-size: inherit;
+  font-weight: 400;
+}
