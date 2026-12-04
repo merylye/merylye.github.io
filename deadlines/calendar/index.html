@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadline calendar · Meryl Ye</title>
+<meta name="description" content="Submission deadlines and conference dates for HCI, NLP, ML and computational social science venues, tracked by Meryl Ye.">
+<style>
+:root{color-scheme:light dark;
+--color-fg:#1c1c1e;--color-fg-muted:#5d5f63;--color-bg:#ffffff;--color-panel:#f6f6f3;--color-border-line:#e2e2de;
+--color-ok:#1d7448;--color-warn:#9a5600;--color-bad:#b3261e;
+--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:13px;--cds-font-size-body:16px;--cds-font-size-heading:19px;--cds-font-size-title:32px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:36px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-grid:#ebebe8;--cds-chart-axis:#c8c8c4;--cds-chart-reference:#8b8b87;--cds-text-secondary:#5d5f63;
+--cds-surface-popover:#ffffff;--cds-border:#d9d9d5;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);
+--s0:#2b62d9;--s1:#c96d00;--s2:#6b7280}
+@media (prefers-color-scheme:dark){:root{
+--color-fg:#ececea;--color-fg-muted:#a4a6aa;--color-bg:#151517;--color-panel:#1f1f22;--color-border-line:#333337;
+--color-ok:#5fc48d;--color-warn:#e0a548;--color-bad:#f08a80;
+--cds-chart-grid:#2a2a2e;--cds-chart-axis:#45454a;--cds-chart-reference:#8b8b90;--cds-text-secondary:#a4a6aa;
+--cds-surface-popover:#242428;--cds-border:#3a3a3f;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);
+--s0:#6d9bff;--s1:#f0a040;--s2:#9aa1ad}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans);overflow-x:clip}
+.page{max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:14px}
+.topbar a{color:var(--color-fg-muted)}
+.dash-select{font:inherit;font-size:14px;padding:6px 30px 6px 10px;border-radius:8px;border:1px solid var(--color-border-line);background-color:var(--color-panel);color:var(--color-fg);appearance:none;-webkit-appearance:none;
+background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;min-height:36px}
+.site-foot{border-top:1px solid var(--color-border-line);margin-top:var(--cds-gap-xl);padding-top:16px;color:var(--color-fg-muted);font-size:13px}
+.site-foot a{color:inherit}
+.cd{font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.cd-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 var(--cds-gap-sm);text-wrap:balance}
+.cd-lede{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-lg);max-width:62ch}
+.cd-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.cd-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.cd-tile .n{font-family:var(--font-anthropic-serif);font-weight:400;font-size:36px;line-height:1;font-variant-numeric:tabular-nums;display:block;margin-bottom:6px}
+.cd-tile .l{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.cd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.cd-legend span{display:inline-flex;align-items:center;gap:6px}
+.cd-sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.cd-sw.hollow{background:transparent !important;border:2px solid currentColor}
+.cd-dia{width:9px;height:9px;transform:rotate(45deg);display:inline-block;flex:none;margin:0 1px}
+.cd-today{width:14px;height:0;border-top:2px dashed var(--cds-chart-reference);display:inline-block}
+.cd-fig{position:relative;min-height:480px}
+.cd-fig svg{display:block}
+.cd-axis text{fill:var(--cds-text-secondary);font-size:12px}
+.cd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.4;width:250px;z-index:2}
+.cd-tip .m{color:var(--cds-text-secondary)}
+.cd-scroll{overflow-x:auto}
+.cd table{border-collapse:collapse;width:100%;font-size:14px}
+.cd th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 12px 6px 0;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.cd th.num{text-align:right}
+.cd td{padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.cd td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd td.note{color:var(--color-fg-muted);min-width:14em}
+.cd tr.soon td.num{color:var(--color-bad);font-weight:600}
+.cd-pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);white-space:nowrap}
+.cd-pill.Confirmed{color:var(--color-ok)}
+.cd-pill.Reported{color:var(--color-warn)}
+.cd-pill.Estimate,.cd-pill.Rolling{color:var(--color-fg-muted);border-style:dashed}
+.cd a{color:inherit}
+.cd details{margin-top:var(--cds-gap-xl)}
+.cd summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);padding:6px 0}
+.cd-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:var(--cds-gap-lg) 0 0}
+.cd-filter .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-right:4px}
+.cd-chip{font:inherit;font-size:14px;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.cd-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.cd-chip:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.cd-venues{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.cd-venues .cd-chip{min-height:32px;font-size:13px;padding:3px 12px}
+.cd-venues .cd-chip[aria-pressed=false]{color:var(--color-fg-muted);text-decoration:line-through;background:transparent}
+.cd-link{font:inherit;font-size:13px;background:none;border:0;color:var(--color-fg-muted);text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:32px}
+.cd-sort{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd-sort select{font-size:14px}
+.cd-tznote{margin:8px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cd td.date .t{display:block;color:var(--color-fg-muted);font-size:12px}
+.cd td.track{color:var(--color-fg-muted);white-space:nowrap;font-size:13px}
+.cd-nav{display:flex;gap:4px;flex-wrap:wrap}
+.cd-nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--color-fg-muted)}
+.cd-nav a[aria-current=page]{background:var(--color-panel);color:var(--color-fg);font-weight:600;border:1px solid var(--color-border-line)}
+.cd-more{margin-top:var(--cds-gap-lg)}
+.cal-bar{display:flex;align-items:center;gap:8px;margin:var(--cds-gap-xl) 0 var(--cds-gap-sm);flex-wrap:wrap}
+.cal-bar h2{margin:0 auto 0 0 !important;min-width:9em}
+.cal-btn{font:inherit;font-size:14px;min-height:36px;padding:4px 14px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.cal-btn:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--color-border-line);border-left:1px solid var(--color-border-line)}
+.cal-dow{font-size:12px;color:var(--color-fg-muted);padding:6px 8px;border-right:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line)}
+.cal-cell{min-height:104px;padding:6px;border-right:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal-cell.out{background:var(--color-panel);opacity:.55}
+.cal-num{font-size:12px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.cal-cell.today .cal-num{display:inline-block;background:var(--s0);color:#fff;border-radius:999px;padding:0 7px;align-self:flex-start}
+.cal-ev{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:5px;border-left:3px solid var(--s2);background:var(--color-panel);color:var(--color-fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.Confirmed{border-left-color:var(--s0)}
+.cal-ev.Reported{border-left-color:var(--s1)}
+.cal-ev.Estimate{border-left-style:dashed}
+.cal-ev.past{opacity:.45}
+.cal-conf{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:5px;color:var(--color-fg-muted);border:1px dashed var(--color-border-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-conf.first{color:var(--color-fg);border-style:solid}
+.cal-agenda{list-style:none;margin:0;padding:0}
+.cal-agenda li.day{padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.cal-agenda .d{font-size:13px;font-weight:600;margin-bottom:4px}
+.cal-agenda .cal-ev,.cal-agenda .cal-conf{white-space:normal;margin-top:4px}
+.cal-empty{color:var(--color-fg-muted);padding:16px 0}
+.cd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg);max-width:72ch}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(function () {
+  var STORE = 'merylye-deadlines-v1';
+  var FILES = {deadlines: '../conference-deadlines.csv', conferences: '../conferences.csv'};
+  var params = {hide: '', sort: 'date'};
+  try { var saved = JSON.parse(localStorage.getItem(STORE) || '{}'); if (saved && typeof saved === 'object') { for (var k in saved) params[k] = saved[k]; } } catch (e) {}
+  var sources = {}, calcs = {}, calcOrder = [], draws = {};
+  Object.keys(FILES).forEach(function (id) { sources[id] = {status: 'loading', data: []}; });
+  function recompute() {
+    calcOrder.forEach(function (id) {
+      var c = calcs[id];
+      var ins = c.inputs.map(function (i) { return dash.data(i); });
+      var bad = ins.filter(function (s) { return s.status !== 'ok'; })[0];
+      if (bad) { c.state = {status: bad.status, data: null}; return; }
+      try { c.state = {status: 'ok', data: c.fn.apply(null, ins.map(function (s) { return s.data; }))}; }
+      catch (e) { console.error(e); c.state = {status: 'error', data: null}; }
+    });
+  }
+  function runDraw(name) {
+    var fn = draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function (el) { try { fn(el); } catch (e) { console.error(e); } });
+  }
+  function redraw() { Object.keys(draws).forEach(runDraw); }
+  var dash = {
+    colors: ['var(--s0)', 'var(--s1)', 'var(--s2)'],
+    data: function (id) { if (sources[id]) return sources[id]; if (calcs[id]) return calcs[id].state; return {status: 'missing', data: []}; },
+    calc: function (id, o) { calcs[id] = {inputs: o.inputs, fn: o.fn, state: {status: 'loading', data: null}}; calcOrder.push(id); },
+    loader: function () {},
+    params: function () { return params; },
+    setParams: function (p) { for (var k in p) params[k] = p[k]; try { localStorage.setItem(STORE, JSON.stringify(params)); } catch (e) {} recompute(); redraw(); },
+    resetParams: function () { params = {hide: '', sort: 'date'}; try { localStorage.removeItem(STORE); } catch (e) {} recompute(); redraw(); },
+    setLink: function () {}, refresh: function () {},
+    draw: function (name, fn) { if (fn) { draws[name] = fn; } else { runDraw(name); } },
+    onData: function (fn) { try { fn(); } catch (e) { console.error(e); } }
+  };
+  window.dash = dash;
+  window.nz = function (v) { return v === undefined || v === null ? Infinity : v; };
+  // Deadlines are 11:59 pm Anywhere on Earth (UTC-12) on the listed date.
+  window.cdDue = function (s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59) + 12 * 3600e3 : NaN;
+  };
+  function validTZ(tz) { try { new Intl.DateTimeFormat('en-US', {timeZone: tz}); return !!tz; } catch (e) { return false; } }
+  window.cdDetectedTZ = function () { var tz; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} return validTZ(tz) ? tz : 'America/New_York'; };
+  window.cdTZ = function () { var want = params.tz || 'auto'; if (want === 'auto') return window.cdDetectedTZ(); return validTZ(want) ? want : 'America/New_York'; };
+  window.cdDayIndex = function (ms, tz) {
+    var parts = new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric'}).formatToParts(new Date(ms));
+    var o = {}; parts.forEach(function (x) { o[x.type] = +x.value; });
+    return Math.round(Date.UTC(o.year, o.month - 1, o.day) / 864e5);
+  };
+  window.cdFmtDueDate = function (s) { var t = window.cdDue(s); return isNaN(t) ? (s || '') : new Intl.DateTimeFormat('en-US', {timeZone: window.cdTZ(), month: 'short', day: 'numeric', year: 'numeric'}).format(new Date(t)); };
+  window.cdFmtDueTime = function (s) { var t = window.cdDue(s); return isNaN(t) ? '' : new Intl.DateTimeFormat('en-US', {timeZone: window.cdTZ(), hour: 'numeric', minute: '2-digit', timeZoneName: 'short'}).format(new Date(t)); };
+  function parse(text) {
+    return d3.csvParse(text, function (r) { for (var k in r) if (r[k] === '') r[k] = null; return r; });
+  }
+  function load() {
+    redraw();
+    Object.keys(FILES).forEach(function (id) {
+      fetch(FILES[id], {cache: 'no-cache'})
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+        .then(function (t) { sources[id] = {status: 'ok', data: parse(t)}; })
+        .catch(function (e) { console.error(e); sources[id] = {status: 'error', data: []}; })
+        .then(function () { recompute(); redraw(); });
+    });
+    var lastW = window.innerWidth, timer;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+      clearTimeout(timer); timer = setTimeout(redraw, 120);
+    });
+  }
+  window.cdStart = load;
+})();
+</script>
+</head>
+<body>
+<div class="page">
+<div class="topbar"><a href="https://merylye.github.io/">← Meryl Ye</a><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/">Upcoming</a><a href="/deadlines/calendar/" aria-current="page">Calendar</a><a href="/deadlines/past/">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
+<div class="cd">
+  <header id="summary">
+    <h1 class="cd-title">Deadline calendar</h1>
+    <p class="cd-lede">Every submission deadline and conference by month, in the time zone you pick.</p>
+    <div class="cd-filter" id="track-filter" role="group" aria-label="Filter by track">
+      <span class="lab">Show</span>
+      <button type="button" class="cd-chip" data-track="" aria-pressed="true">All tracks</button>
+      <button type="button" class="cd-chip" data-track="Papers" aria-pressed="false">Papers</button>
+      <button type="button" class="cd-chip" data-track="Posters &amp; demos" aria-pressed="false">Posters &amp; demos</button>
+      <button type="button" class="cd-chip" data-track="Workshops" aria-pressed="false">Workshops</button>
+      <button type="button" class="cd-chip" data-track="Doctoral &amp; student" aria-pressed="false">Doctoral &amp; student</button>
+      <button type="button" class="cd-chip" data-track="Other" aria-pressed="false">Other</button>
+    </div>
+    <div class="cd-filter" id="venue-filter" role="group" aria-label="Choose conferences">
+      <span class="lab">Conferences</span>
+      <button type="button" class="cd-link" id="venues-all">Show all</button>
+      <button type="button" class="cd-link" id="venues-none">Hide all</button>
+    </div>
+    <div class="cd-venues" data-draw="venue-chips" data-source="deadlines"></div>
+    <label class="cd-sort" id="tz-control">Time zone
+      <select class="dash-select" id="tz-select" aria-label="Time zone"></select>
+    </label>
+    <p class="cd-tznote" id="tz-note">Deadlines are 11:59 pm Anywhere on Earth (AoE) on the listed day, converted here to the time zone you pick.</p>
+  </header>
+
+  <section id="calendar">
+    <div class="cal-bar">
+      <h2 data-draw="cal-title">—</h2>
+      <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous month">← Prev</button>
+      <button type="button" class="cal-btn" id="cal-today">This month</button>
+      <button type="button" class="cal-btn" id="cal-next" aria-label="Next month">Next →</button>
+    </div>
+    <div class="cd-legend">
+      <span><i class="cd-sw" data-i="0"></i>Confirmed</span>
+      <span><i class="cd-sw" data-i="1"></i>Reported, not yet official</span>
+      <span><i class="cd-sw hollow" data-i="2"></i>Estimate</span>
+      <span>◆ Conference days</span>
+      <span>Faded entries have passed</span>
+    </div>
+    <div data-draw="calendar" data-source="deadlines conferences"></div>
+  </section>
+  <p class="cd-foot">Deadlines are 11:59 pm Anywhere on Earth unless the venue says otherwise, shown in the time zone you pick above. Estimates repeat the previous cycle's date and should be replaced once each call for papers is out.</p>
+</div>
+<footer class="site-foot">
+  <p>Dates last checked against each venue's site on Dec 4, 2026. "Reported" dates come from secondary sites; "Estimate" dates repeat the previous cycle. Always confirm on the venue's own call for papers before planning around a date.</p>
+  <p>Data: <a href="../conference-deadlines.csv">deadlines (CSV)</a> · <a href="../conferences.csv">conference dates (CSV)</a></p>
+</footer>
+</div>
+<script>
+{
+  const dayNum = () => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); };
+  window.cdDayNum = dayNum;
+
+  dash.calc('upcoming', {
+    title: 'Upcoming deadlines',
+    description: 'Deadlines on or after today for the conferences shown, soonest first, with the days left.',
+    inputs: ['deadlines'],
+    fn: (deadlines) => {
+      const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
+      const tz = window.cdTZ(); const now = Date.now(); const today = window.cdDayIndex(now, tz);
+      return deadlines.filter((r) => r.date && !hidden.includes(r.venue) && window.cdDue(r.date) > now).map((r) => {
+        const m = r.milestone || '';
+        const ml = /^[A-Z]/.test(m) && !/[A-Z]/.test(m.slice(1).replace(/\(.*\)/g, '')) ? m[0].toLowerCase() + m.slice(1) : m;
+        return {id: r.id, venue: r.venue, edition: r.edition, track: r.track || '', milestone: m, date: r.date, status: r.status, note: r.note || '', link: r.link || '', where_when: r.where_when || '',
+          label: r.edition + ' ' + ml, due: window.cdDue(r.date), days_left: window.cdDayIndex(window.cdDue(r.date), tz) - today};
+      }).sort((a, b) => a.due - b.due);
+    }
+  });
+
+  dash.calc('passed', {
+    title: 'Passed deadlines',
+    description: 'Deadlines before today, most recent first.',
+    inputs: ['deadlines'],
+    fn: (deadlines) => {
+      const now = Date.now();
+      const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
+      return deadlines.filter((r) => r.date && window.cdDue(r.date) <= now && !hidden.includes(r.venue))
+        .map((r) => ({id: r.id, venue: r.venue, edition: r.edition, track: r.track || '', milestone: r.milestone, date: r.date, status: r.status, note: r.note || '', link: r.link || ''}))
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+  });
+
+  dash.calc('rolling', {
+    title: 'Venues with no fixed deadline',
+    description: 'Rows that have no date, such as rolling submission.',
+    inputs: ['deadlines'],
+    fn: (deadlines) => deadlines.filter((r) => !r.date && !String(dash.params().hide || '').split(',').includes(r.venue)).map((r) => ({id: r.id, venue: r.venue, milestone: r.milestone, note: r.note || '', link: r.link || ''}))
+  });
+
+  dash.calc('counts', {
+    title: 'Deadline counts',
+    description: 'For the conferences shown: how many deadlines fall in the next 30 and 90 days, and how many upcoming dates are not yet confirmed.',
+    inputs: ['deadlines'],
+    fn: (deadlines) => {
+      const tz = window.cdTZ(); const now = Date.now(); const today = window.cdDayIndex(now, tz);
+      const hidden = String(dash.params().hide || '').split(',').filter(Boolean);
+      const up = deadlines.filter((r) => r.date && !hidden.includes(r.venue) && window.cdDue(r.date) > now).map((r) => ({s: r.status, d: window.cdDayIndex(window.cdDue(r.date), tz) - today}));
+      return [{in30: up.filter((r) => r.d <= 30).length, in90: up.filter((r) => r.d <= 90).length, unconfirmed: up.filter((r) => r.s !== 'Confirmed').length}];
+    }
+  });
+
+  const fmt = d3.utcFormat('%b %-d, %Y');
+  const fmtDate = (s) => { const t = Date.parse(s); return isNaN(t) ? s : fmt(new Date(t)); };
+  const safeLink = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
+  const colorFor = (status) => status === 'Confirmed' ? dash.colors[0] : status === 'Reported' ? dash.colors[1] : dash.colors[2];
+
+  window.cdTrack = '';
+  const inTrack = (r) => !window.cdTrack || r.track === window.cdTrack;
+  document.querySelectorAll('#track-filter .cd-chip').forEach((b) => {
+    b.addEventListener('click', () => {
+      window.cdTrack = b.dataset.track || '';
+      document.querySelectorAll('#track-filter .cd-chip').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      ['up-rows', 'past-rows', 'timeline', 'calendar', 'cal-title'].forEach((n) => dash.draw(n));
+    });
+  });
+
+  const hiddenSet = () => new Set(String(dash.params().hide || '').split(',').filter(Boolean));
+  const setHidden = (set) => dash.setParams({hide: [...set].join(',')});
+  const allVenues = () => { const s = dash.data('deadlines'); return s.status === 'ok' ? [...new Set(s.data.map((r) => r.venue).filter(Boolean))] : []; };
+  document.querySelectorAll('#venues-all').forEach((b) => b.addEventListener('click', () => setHidden(new Set())));
+  document.querySelectorAll('#venues-none').forEach((b) => b.addEventListener('click', () => setHidden(new Set(allVenues()))));
+  const sortKey = () => { const v = dash.params().sort; return ['date', 'venue', 'conference', 'track', 'status'].includes(v) ? v : 'date'; };
+  const TZS = [['America/New_York', 'Eastern (New York)'], ['America/Chicago', 'Central (Chicago)'], ['America/Denver', 'Mountain (Denver)'],
+    ['America/Los_Angeles', 'Pacific (Los Angeles)'], ['Europe/London', 'London'], ['Europe/Paris', 'Central Europe (Paris)'], ['Asia/Kolkata', 'India (Kolkata)'],
+    ['Asia/Shanghai', 'China (Shanghai)'], ['Asia/Seoul', 'Korea (Seoul)'], ['Asia/Tokyo', 'Japan (Tokyo)'], ['Australia/Sydney', 'Sydney'], ['UTC', 'UTC'], ['Etc/GMT+12', 'Anywhere on Earth (AoE)']];
+  document.querySelectorAll('#tz-select').forEach((sel) => {
+    const det = window.cdDetectedTZ();
+    sel.replaceChildren(new Option('Your computer (' + det.replace(/_/g, ' ') + ')', 'auto'), ...TZS.map((z) => new Option(z[1], z[0])));
+    const cur = dash.params().tz || 'auto';
+    sel.value = [...sel.options].some((o) => o.value === cur) ? cur : 'auto';
+    sel.addEventListener('change', () => dash.setParams({tz: sel.value}));
+  });
+  document.querySelectorAll('#sort-by').forEach((sel) => {
+    sel.value = sortKey();
+    sel.addEventListener('change', () => dash.setParams({sort: sel.value}));
+  });
+  const confStart = () => {
+    const c = dash.data('conferences'); const m = new Map();
+    if (c.status === 'ok') c.data.forEach((r) => { const t = Date.parse(r.start); if (!isNaN(t)) m.set(r.venue, t); });
+    return m;
+  };
+  const TRACKS = ['Papers', 'Posters & demos', 'Workshops', 'Doctoral & student', 'Other'];
+  const STATUSES = ['Confirmed', 'Reported', 'Estimate', 'Rolling'];
+  const rank = (list, v) => { const i = list.indexOf(v); return i < 0 ? list.length : i; };
+  const sortRows = (rows, newestFirst) => {
+    const k = sortKey(); const cm = confStart();
+    const byDate = (a, b) => newestFirst ? String(b.date).localeCompare(String(a.date)) : String(a.date).localeCompare(String(b.date));
+    const cmp = {
+      date: byDate,
+      venue: (a, b) => a.venue.localeCompare(b.venue) || byDate(a, b),
+      conference: (a, b) => nz(cm.get(a.venue)) - nz(cm.get(b.venue)) || a.venue.localeCompare(b.venue) || byDate(a, b),
+      track: (a, b) => rank(TRACKS, a.track) - rank(TRACKS, b.track) || byDate(a, b),
+      status: (a, b) => rank(STATUSES, a.status) - rank(STATUSES, b.status) || byDate(a, b)
+    }[k];
+    return rows.slice().sort(cmp);
+  };
+
+  document.querySelectorAll('.cd .cd-sw[data-i], .cd .cd-dia[data-i]').forEach((s) => { const c = dash.colors[+s.dataset.i]; s.style.background = c; s.style.color = c; });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('#passed').forEach((d) => { d.open = true; }));
+
+  const one = (src, field, f) => (el) => {
+    const s = dash.data(src);
+    const r = s.status === 'ok' && s.data && s.data[0];
+    el.textContent = r ? (f ? f(r[field]) : String(r[field])) : '—';
+  };
+  dash.draw('next-name', one('upcoming', 'label'));
+  dash.draw('next-date', one('upcoming', 'date', (d) => window.cdFmtDueDate(d) + ' at ' + window.cdFmtDueTime(d)));
+  dash.draw('next-days', one('upcoming', 'days_left'));
+  dash.draw('next-unit', (el) => { const s = dash.data('upcoming'); el.textContent = s.status === 'ok' && s.data[0] && s.data[0].days_left === 1 ? 'day' : 'days'; });
+  dash.draw('in30', one('counts', 'in30'));
+  dash.draw('in90', one('counts', 'in90'));
+  dash.draw('unconfirmed', one('counts', 'unconfirmed'));
+
+  dash.draw('venue-chips', (box) => {
+    const vs = allVenues();
+    if (!vs.length) { box.textContent = ''; return; }
+    const hidden = hiddenSet();
+    box.replaceChildren(...vs.map((v) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cd-chip'; b.textContent = v;
+      b.setAttribute('aria-pressed', String(!hidden.has(v)));
+      b.addEventListener('click', () => { const h = hiddenSet(); if (h.has(v)) h.delete(v); else h.add(v); setHidden(h); });
+      return b;
+    }));
+  });
+
+  const dueCell = (d) => { const c = document.createElement('td'); c.className = 'date'; c.append(window.cdFmtDueDate(d)); const t = document.createElement('span'); t.className = 't'; t.textContent = window.cdFmtDueTime(d); c.append(t); return c; };
+  const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+  const venueCell = (r) => {
+    const c = document.createElement('td'); const u = safeLink(r.link);
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.venue; c.append(a); } else c.textContent = r.venue;
+    return c;
+  };
+  const pillCell = (status) => { const c = document.createElement('td'); const p = document.createElement('span'); p.className = 'cd-pill ' + status; p.textContent = status; c.append(p); return c; };
+  const msgRow = (n, text) => { const tr = document.createElement('tr'); const c = td(text); c.colSpan = n; tr.append(c); return tr; };
+
+  const table = (src, cols, build, filtered) => (tb) => {
+    const s = dash.data(src);
+    if (s.status === 'error') { tb.replaceChildren(msgRow(cols, 'Couldn’t load the deadlines.')); return; }
+    if (s.status !== 'ok') { tb.replaceChildren(); return; }
+    const rows = sortRows(filtered ? s.data.filter(inTrack) : s.data, src === 'passed');
+    if (!rows.length) { tb.replaceChildren(msgRow(cols, filtered && window.cdTrack ? 'No deadlines in this track for the conferences shown.' : hiddenSet().size ? 'Nothing here for the conferences shown.' : 'Nothing here.')); return; }
+    tb.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.id; build(tr, r); return tr; }));
+  };
+
+  dash.draw('up-rows', table('upcoming', 7, (tr, r) => {
+    if (r.days_left <= 30) tr.className = 'soon';
+    tr.append(dueCell(r.date), td(String(r.days_left), 'num'), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
+  }, true));
+  dash.draw('rolling-rows', table('rolling', 3, (tr, r) => {
+    tr.append(venueCell(r), td(r.milestone), td(r.note, 'note'));
+  }));
+  dash.draw('past-rows', table('passed', 6, (tr, r) => {
+    tr.append(dueCell(r.date), venueCell(r), td(r.edition + ' · ' + r.milestone), td(r.track, 'track'), pillCell(r.status), td(r.note, 'note'));
+  }, true));
+
+  dash.draw('timeline', (el) => {
+    const s = dash.data('deadlines');
+    if (s.status === 'error') { el.textContent = 'Couldn’t load the deadlines.'; return; }
+    if (s.status !== 'ok' || !s.data.length) { el.textContent = '—'; return; }
+    const hidden = hiddenSet();
+    const rows = s.data.filter((r) => r.date && !isNaN(Date.parse(r.date)) && inTrack(r) && !hidden.has(r.venue)).map((r) => Object.assign({}, r, {t: new Date(Date.parse(r.date))}));
+    if (!rows.length) { el.replaceChildren(); el.style.minHeight = ''; el.textContent = hidden.size ? 'No deadlines for the conferences and track shown.' : 'No deadlines in this track.'; return; }
+    const todayN = window.cdDayNum();
+    const nextFor = new Map();
+    rows.forEach((r) => { const t = +r.t; const cur = nextFor.get(r.venue); const key = t >= todayN ? t : 1e15 - t; if (cur === undefined || key < cur) nextFor.set(r.venue, key); });
+    const cmVen = confStart();
+    const vk = sortKey();
+    const venues = [...new Set(rows.map((r) => r.venue))].sort(
+      vk === 'venue' ? (a, b) => a.localeCompare(b)
+      : vk === 'conference' ? (a, b) => nz(cmVen.get(a)) - nz(cmVen.get(b)) || a.localeCompare(b)
+      : (a, b) => nextFor.get(a) - nextFor.get(b) || a.localeCompare(b));
+    const cs = dash.data('conferences');
+    const confs = cs.status === 'ok' ? cs.data.filter((c) => c.start && !isNaN(Date.parse(c.start)) && venues.includes(c.venue))
+      .map((c) => Object.assign({}, c, {t: new Date(Date.parse(c.start)), t2: c.end && !isNaN(Date.parse(c.end)) ? new Date(Date.parse(c.end)) : null})) : [];
+    const W = el.clientWidth || 600;
+    const rowH = 32, top = 30, bottom = 10;
+    const H = top + venues.length * rowH + bottom;
+    el.replaceChildren();
+    el.style.minHeight = H + 'px';
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', `Submission deadlines and conference dates for ${venues.length} venues on a shared timeline`);
+    const probe = svg.append('text').style('font-size', '13px');
+    let lw = 0; venues.forEach((v) => { probe.text(v); lw = Math.max(lw, probe.node().getComputedTextLength()); }); probe.remove();
+    const left = Math.ceil(lw) + 18, right = 14;
+    const today = new Date(window.cdDayNum());
+    const ext = d3.extent(rows.map((r) => r.t).concat([today], confs.map((c) => c.t2 || c.t)));
+    const d0 = d3.utcMonth.floor(ext[0]), d1 = d3.utcMonth.ceil(d3.utcDay.offset(ext[1], 1));
+    const x = d3.scaleUtc().domain([d0, d1]).range([left, W - right]);
+    const y = d3.scalePoint().domain(venues).range([top + rowH / 2, H - bottom - rowH / 2]);
+    const months = Math.max(1, d3.utcMonth.count(d0, d1));
+    const per = (W - left - right) / months;
+    const step = per >= 58 ? 1 : per >= 30 ? 2 : per >= 18 ? 3 : 6;
+    const ticks = x.ticks(d3.utcMonth.every(step));
+    const ax = svg.append('g').attr('class', 'cd-axis');
+    ax.selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-grid)');
+    ax.selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 12).attr('text-anchor', (d, i) => x(d) - left < 24 ? 'start' : (W - right) - x(d) < 28 ? 'end' : 'middle')
+      .text((d, i) => d3.utcFormat(d.getUTCMonth() === 0 || i === 0 ? "%b '%y" : '%b')(d));
+    svg.append('g').selectAll('line').data(venues).join('line').attr('x1', left).attr('x2', W - right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(venues).join('text').attr('x', left - 10).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .style('font-size', '13px').style('fill', 'var(--color-fg)').text((d) => d);
+    svg.append('line').attr('x1', x(today)).attr('x2', x(today)).attr('y1', top - 6).attr('y2', H - bottom)
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2).style('stroke-dasharray', '4 3');
+
+    const tip = d3.select(el).append('div').attr('class', 'cd-tip').style('opacity', 0);
+    const show = (ev, r) => {
+      tip.selectAll('*').remove();
+      tip.append('div').append('b').text(r.edition + ' · ' + r.milestone);
+      tip.append('div').attr('class', 'm').text(r.track);
+      const due = window.cdDue(r.date); const tzN = window.cdTZ();
+      const days = window.cdDayIndex(due, tzN) - window.cdDayIndex(Date.now(), tzN);
+      tip.append('div').text(window.cdFmtDueDate(r.date) + ', ' + window.cdFmtDueTime(r.date) + (due > Date.now() ? ` · in ${days} days` : ' · passed'));
+      tip.append('div').attr('class', 'm').text(r.status + (r.where_when && r.where_when !== 'TBA' ? ' · ' + r.where_when : ''));
+      if (r.note) tip.append('div').attr('class', 'm').text(r.note);
+      const [mx, my] = d3.pointer(ev, el);
+      tip.style('left', Math.max(0, Math.min(mx + 12, W - 256)) + 'px').style('top', (my + 14) + 'px').style('opacity', 1);
+    };
+    const hide = () => tip.style('opacity', 0);
+    const dots = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.t)},${y(r.venue)})`)
+      .style('opacity', (r) => r.t < today ? 0.35 : 1).style('cursor', 'pointer');
+    dots.append('circle').attr('r', 6)
+      .style('fill', (r) => r.status === 'Estimate' ? 'var(--color-bg)' : colorFor(r.status))
+      .style('stroke', (r) => colorFor(r.status)).style('stroke-width', (r) => r.status === 'Estimate' ? 2 : 1);
+    dots.append('circle').attr('r', 13).style('fill', 'transparent');
+    dots.on('pointerenter pointermove', (ev, r) => show(ev, r)).on('pointerleave', hide).on('click', (ev, r) => show(ev, r));
+
+    const fmtShort = d3.utcFormat('%b %-d');
+    const showConf = (ev, c) => {
+      tip.selectAll('*').remove();
+      tip.append('div').append('b').text(c.edition + ' conference');
+      tip.append('div').text(c.t2 ? fmtShort(c.t) + '–' + fmt(c.t2) : (c.status === 'Confirmed' ? fmt(c.t) : 'Around ' + fmt(c.t)));
+      tip.append('div').attr('class', 'm').text(c.status + (c.location && c.location !== 'TBA' ? ' · ' + c.location : ''));
+      if (c.note) tip.append('div').attr('class', 'm').text(c.note);
+      const [mx, my] = d3.pointer(ev, el);
+      tip.style('left', Math.max(0, Math.min(mx + 12, W - 256)) + 'px').style('top', (my + 14) + 'px').style('opacity', 1);
+    };
+    const diamond = d3.symbol(d3.symbolDiamond, 110)();
+    const cg = svg.append('g').selectAll('g').data(confs).join('g')
+      .attr('transform', (c) => `translate(${x(c.t)},${y(c.venue)})`).style('cursor', 'pointer');
+    cg.append('path').attr('d', diamond)
+      .style('fill', (c) => c.status === 'Estimate' ? 'var(--color-bg)' : colorFor(c.status))
+      .style('stroke', (c) => colorFor(c.status)).style('stroke-width', 2);
+    cg.append('circle').attr('r', 13).style('fill', 'transparent');
+    cg.on('pointerenter pointermove', (ev, c) => showConf(ev, c)).on('pointerleave', hide).on('click', (ev, c) => showConf(ev, c));
+
+    const labelled = confs.filter((c) => c.city);
+    const lg = svg.append('g').attr('class', 'cd-city').style('pointer-events', 'none');
+    labelled.forEach((c) => {
+      const cx = x(c.t), cy = y(c.venue);
+      const t = lg.append('text').attr('y', cy).attr('dy', '0.35em').text(c.city)
+        .style('font-size', '11px').style('fill', 'var(--cds-text-secondary)')
+        .style('paint-order', 'stroke').style('stroke', 'var(--color-bg)').style('stroke-width', 3).style('stroke-linejoin', 'round');
+      const w = t.node().getComputedTextLength();
+      const marks = rows.filter((r) => r.venue === c.venue).map((r) => x(r.t));
+      const clear = (a, b) => a >= left && b <= W - right && !marks.some((m) => m + 7 > a && m - 7 < b);
+      const rA = cx + 10, rB = cx + 10 + w, lA = cx - 10 - w, lB = cx - 10;
+      if (clear(rA, rB)) t.attr('x', rA).attr('text-anchor', 'start');
+      else if (clear(lA, lB)) t.attr('x', lB).attr('text-anchor', 'end');
+      else t.attr('x', cx).attr('y', cy - 11).attr('dy', null).attr('text-anchor', 'middle');
+    });
+  });
+}
+{
+  window.cdMonthOffset = 0;
+  const go = (d) => { window.cdMonthOffset = d === 0 ? 0 : window.cdMonthOffset + d; dash.draw('calendar'); dash.draw('cal-title'); };
+  document.querySelectorAll('#cal-prev').forEach((b) => b.addEventListener('click', () => go(-1)));
+  document.querySelectorAll('#cal-next').forEach((b) => b.addEventListener('click', () => go(1)));
+  document.querySelectorAll('#cal-today').forEach((b) => b.addEventListener('click', () => go(0)));
+  const hiddenNow = () => new Set(String(dash.params().hide || '').split(',').filter(Boolean));
+  const trackOk = (r) => !window.cdTrack || r.track === window.cdTrack;
+  const monthStart = () => {
+    const t = new Date(window.cdDayIndex(Date.now(), window.cdTZ()) * 864e5);
+    return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + window.cdMonthOffset, 1));
+  };
+  const dayIdx = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : NaN; };
+  const link = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
+  dash.draw('cal-title', (el) => { el.textContent = d3.utcFormat('%B %Y')(monthStart()); });
+  dash.draw('calendar', (el) => {
+    const s = dash.data('deadlines');
+    if (s.status === 'error') { el.textContent = 'Couldn’t load the deadlines.'; return; }
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const tz = window.cdTZ(); const now = Date.now(); const todayI = window.cdDayIndex(now, tz); const hidden = hiddenNow();
+    const byDay = new Map(); const add = (k, o) => { if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(o); };
+    s.data.forEach((r) => {
+      if (!r.date || hidden.has(r.venue) || !trackOk(r)) return;
+      const due = window.cdDue(r.date); if (isNaN(due)) return;
+      add(window.cdDayIndex(due, tz), {kind: 'dl', r: r, past: due <= now});
+    });
+    const c = dash.data('conferences');
+    if (c.status === 'ok') c.data.forEach((cf) => {
+      if (hidden.has(cf.venue)) return;
+      const a = dayIdx(cf.start); if (isNaN(a)) return; const b = isNaN(dayIdx(cf.end)) ? a : dayIdx(cf.end);
+      for (let k = a; k <= b; k++) add(k, {kind: 'conf', c: cf, first: k === a, est: cf.status !== 'Confirmed'});
+    });
+    const ms = monthStart(); const first = Math.round(ms / 864e5);
+    const nDays = new Date(Date.UTC(ms.getUTCFullYear(), ms.getUTCMonth() + 1, 0)).getUTCDate();
+    const lead = ms.getUTCDay();
+    const evEl = (o, wide) => {
+      if (o.kind === 'conf') {
+        const sp = document.createElement('span'); sp.className = 'cal-conf' + (o.first ? ' first' : '');
+        const city = o.c.city ? ' · ' + o.c.city : '';
+        sp.textContent = '◆ ' + (o.first || !wide ? o.c.edition + (o.first ? ' starts' + city : '') : o.c.venue) + (o.est ? ' (est.)' : '');
+        sp.title = o.c.edition + ' conference' + (o.c.location && o.c.location !== 'TBA' ? ', ' + o.c.location : '') + (o.est ? ' (dates estimated)' : '');
+        return sp;
+      }
+      const r = o.r; const u = link(r.link);
+      const a = document.createElement(u ? 'a' : 'span');
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+      a.className = 'cal-ev ' + r.status + (o.past ? ' past' : '');
+      a.textContent = r.venue + ' · ' + r.milestone + (wide ? '' : ', ' + window.cdFmtDueTime(r.date));
+      a.title = r.edition + ' · ' + r.milestone + '\n' + window.cdFmtDueDate(r.date) + ', ' + window.cdFmtDueTime(r.date) + '\n' + r.status + (r.note ? '\n' + r.note : '');
+      return a;
+    };
+    const order = (list) => list.slice().sort((x, y) => (x.kind === y.kind ? 0 : x.kind === 'dl' ? -1 : 1));
+    if ((el.clientWidth || 800) >= 640) {
+      const grid = document.createElement('div'); grid.className = 'cal-grid'; grid.setAttribute('role', 'grid');
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => { const h = document.createElement('div'); h.className = 'cal-dow'; h.textContent = d; grid.append(h); });
+      const cells = Math.ceil((lead + nDays) / 7) * 7;
+      for (let i = 0; i < cells; i++) {
+        const k = first - lead + i; const dt = new Date(k * 864e5);
+        const cell = document.createElement('div'); cell.className = 'cal-cell' + (dt.getUTCMonth() !== ms.getUTCMonth() ? ' out' : '') + (k === todayI ? ' today' : '');
+        const n = document.createElement('span'); n.className = 'cal-num'; n.textContent = dt.getUTCDate(); cell.append(n);
+        order(byDay.get(k) || []).forEach((o) => cell.append(evEl(o, true)));
+        grid.append(cell);
+      }
+      el.replaceChildren(grid);
+    } else {
+      const ul = document.createElement('ul'); ul.className = 'cal-agenda';
+      for (let k = first; k < first + nDays; k++) {
+        const list = byDay.get(k); if (!list) continue;
+        const li = document.createElement('li'); li.className = 'day';
+        const d = document.createElement('div'); d.className = 'd'; d.textContent = d3.utcFormat('%a, %b %-d')(new Date(k * 864e5)) + (k === todayI ? ' · today' : '');
+        li.append(d); order(list).forEach((o) => li.append(evEl(o, false))); ul.append(li);
+      }
+      if (!ul.children.length) { const p = document.createElement('p'); p.className = 'cal-empty'; p.textContent = 'Nothing this month for the conferences and tracks selected.'; el.replaceChildren(p); }
+      else el.replaceChildren(ul);
+    }
+  });
+}
+window.cdStart();
+</script>
+</body>
+</html>
