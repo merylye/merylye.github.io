@@ -259,9 +259,11 @@ ol {
   font-size: 1rem;
 }
 .home-body {
-  max-width: calc(47.5rem);
-  margin: 0 auto;
-  padding: 3rem var(--gutter) 4rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+.home-body > * {
+  max-width: 47.5rem;
 }
 .home-body details,
 .page-body details {
