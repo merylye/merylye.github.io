@@ -1,0 +1,19 @@
+id,venue,edition,start,end,status,location,link,note,city
+aaai27,AAAI,AAAI-27,2027-02-16,2027-02-23,Confirmed,"Montréal, Canada",https://aaai.org/conference/aaai/aaai-27/,,Montréal
+cslaw27,CS+Law,CS&Law 2027,2027-03-23,2027-03-25,Confirmed,"Northwestern University, Chicago",https://computersciencelaw.org/2027-cfp,,Chicago
+iclr27,ICLR,ICLR 2027,2027-04-26,2027-04-30,Confirmed,"California, USA",https://iclr.cc/Conferences/2027/Dates,"Main conference Apr 26–28, workshops Apr 28–30. ICLR's site says California; trackers report Moscone Center, San Francisco",
+chi27,CHI,CHI 2027,2027-05-10,2027-05-14,Confirmed,"David L. Lawrence Convention Center, Pittsburgh",https://chi2027.acm.org/,,Pittsburgh
+www27,WWW,WWW 2027,2027-05-10,2027-05-14,Confirmed,"Dublin, Ireland",https://www2027.thewebconf.org/,,Dublin
+icwsm27,ICWSM,ICWSM 2027,2027-05-27,,Reported,"Edinburgh, UK",https://www.icwsm.org/2027/,ICWSM has said only May 2027; the May 27 start comes from a conference listing site,Edinburgh
+facct27,FAccT,FAccT 2027,2027-06-21,2027-06-24,Confirmed,"Porto, Portugal",https://facctconference.org/2027/cfp.html,,Porto
+haic27,HAIC,HAIC 2027,2027-06-27,2027-06-30,Confirmed,"Hopkins Bloomberg Center, Washington, DC",https://haic.cc/,,"Washington, DC"
+ic2s2-27,IC2S2,IC2S2 2027,2027-07-26,2027-07-29,Confirmed,"Bocconi University, Milan, Italy",https://www.ic2s2-2027.org/,Tutorial day Jul 26; conference Jul 27–29,Milan
+icml27,ICML,ICML 2027,2027-07-31,2027-08-06,Confirmed,"Rio de Janeiro, Brazil",https://icml.cc/Conferences/2027/Dates,Expo Jul 31; tutorials Aug 1; main conference Aug 2–4; workshops Aug 5–6,Rio de Janeiro
+acl27,ACL,ACL 2027,2027-08-17,2027-08-22,Confirmed,"Kyoto, Japan",https://2027.aclweb.org/,,Kyoto
+hcomp27,HCOMP,HCOMP 2027,2027-09-15,,Estimate,"Tokyo, Japan",https://hcomp.acm.org/2026/,HCOMP has announced Tokyo in September 2027; exact dates not posted,Tokyo
+colm27,COLM,COLM 2027,2027-10-05,2027-10-08,Estimate,TBA,,Not announced; COLM 2026 ran Oct 6–9,
+aies27,AIES,AIES 2027,2027-10-12,,Estimate,TBA,https://www.aies-conference.com/,Not announced; AIES 2026 ran Oct 12–14 in Malmö,
+cscw27,CSCW,CSCW 2027,2027-10-16,2027-10-20,Confirmed,"Philadelphia, PA",https://cscw.acm.org/2027/,,Philadelphia
+uist27,UIST,UIST 2027,2027-10-26,2027-10-29,Confirmed,"VIECON, Vienna, Austria",https://uist.acm.org/,Workshops and doctoral symposium Oct 26; main conference Oct 27–29,Vienna
+emnlp27,EMNLP,EMNLP 2027,2027-11-03,,Estimate,Mexico or Central America,https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027,"ACL lists it as tentatively early November 2027 in Mexico or Central America; trackers report Riviera Maya, which ACL has not posted",
+neurips27,NeurIPS,NeurIPS 2027,2027-12-06,2027-12-12,Estimate,"Europe, city TBA",https://neurips.cc/Conferences/FutureMeetings,NeurIPS lists only Europe for 2027; dates estimated from NeurIPS 2026 (Dec 6–12),

@@ -1,0 +1,72 @@
+id,venue,edition,track,milestone,date,status,where_when,link,note
+chi27-papers,CHI,CHI 2027,Papers,Full papers,2026-09-10,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/papers/,No abstract deadline
+chi27-panels,CHI,CHI 2027,Other,Panels,2026-11-19,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/panels/,
+chi27-ws-org,CHI,CHI 2027,Workshops,Workshop proposals,2026-10-01,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/workshops/,Accepted workshop sites go up Dec 17
+chi27-ws-part,CHI,CHI 2027,Workshops,Workshop papers (typical),2027-02-11,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/workshops/,CHI says participant submissions are due approximately Feb 11; each workshop sets its own date. Accepted workshops are listed Dec 17
+chi27-meetups,CHI,CHI 2027,Other,Meet-up proposals,2026-10-01,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/meet-ups/,
+chi27-dec,CHI,CHI 2027,Other,Digital Experience Competition,2026-12-04,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/digital-experience-competition/,
+chi27-journals,CHI,CHI 2027,Other,Journal-to-conference presentations,2027-01-14,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/journals/,For eligible journal papers
+chi27-posters,CHI,CHI 2027,Posters & demos,Posters,2027-01-21,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/posters/,Up to 4 pages and anonymous; notification Feb 18
+chi27-demos,CHI,CHI 2027,Posters & demos,Interactive demos,2027-01-21,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/interactive-demos/,6-page article plus a walkthrough video
+chi27-src,CHI,CHI 2027,Doctoral & student,Student Research Competition,2027-01-21,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/student-research-competition/,Up to 5 pages; proof of student status
+chi27-smp,CHI,CHI 2027,Doctoral & student,Dissertation Research Roundtable (Student Mentoring Program),2027-01-21,Confirmed,"Pittsburgh, May 10–14, 2027",https://chi2027.acm.org/authors/student-mentoring-program-dissertation-research-roundtable/,CHI's replacement for the doctoral consortium
+chi28-papers,CHI,CHI 2028,Papers,Full papers,2027-09-09,Estimate,TBA,https://chi2027.acm.org/,Estimate from CHI 2027's Sept 10 deadline
+icwsm27-r3,ICWSM,ICWSM 2027,Papers,Full papers (round 3 of 3),2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,Last round for 2027; a revise-and-resubmit here rolls to ICWSM 2028. Same date for the Social Science and Sociophysics track
+icwsm27-posters,ICWSM,ICWSM 2027,Posters & demos,Posters,2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,January round only
+icwsm27-demos,ICWSM,ICWSM 2027,Posters & demos,Demos,2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,January round only
+icwsm27-data,ICWSM,ICWSM 2027,Papers,Dataset papers,2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,January round only
+icwsm27-ws,ICWSM,ICWSM 2027,Workshops,Workshop proposals,2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,Submitted by email; workshop paper dates are set by each workshop
+icwsm27-tut,ICWSM,ICWSM 2027,Other,Tutorial proposals,2027-01-15,Confirmed,"Edinburgh, UK",https://www.icwsm.org/2027/submit/,Submitted by email
+icwsm28-r1,ICWSM,ICWSM 2028,Papers,Full papers (round 1),2027-05-15,Estimate,TBA,https://www.icwsm.org/2027/submit/,Estimate from the May 15 first round of the 2027 cycle
+www27-abs,WWW,WWW 2027,Papers,Research track abstracts,2026-10-18,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/research-track-papers/,
+www27-papers,WWW,WWW 2027,Papers,Research track full papers,2026-10-25,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/research-track-papers/,Notification Jan 4
+www27-industry,WWW,WWW 2027,Papers,Industry track papers,2026-10-25,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/call-for-industry-submissions/,
+www27-short,WWW,WWW 2027,Papers,Short papers,2026-11-16,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/research-track-papers/,Abstracts were due Nov 9
+www27-demos,WWW,WWW 2027,Posters & demos,Demos,2026-11-16,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/demos/,
+www27-ws,WWW,WWW 2027,Workshops,Workshop proposals,2026-09-28,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/workshops/,Workshop paper dates are set by each workshop
+www27-tut,WWW,WWW 2027,Other,Tutorial proposals,2026-10-19,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/tutorials/,
+www27-phd,WWW,WWW 2027,Doctoral & student,PhD Symposium,2027-01-06,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/phd-symposium/,Notification Feb 1
+www28-papers,WWW,WWW 2028,Papers,Research track full papers,2027-10-15,Estimate,TBA,https://www2027.thewebconf.org/research-track-papers/,Estimate: mid-October as in the 2027 cycle
+facct27-papers,FAccT,FAccT 2027,Papers,Full papers,2026-11-03,Confirmed,"Porto, June 21–24, 2027",https://facctconference.org/2027/cfp.html,Abstracts were due Oct 27
+facct27-dc,FAccT,FAccT 2027,Doctoral & student,Doctoral Colloquium,2027-02-12,Estimate,"Porto, June 21–24, 2027",https://facctconference.org/2027/cfp.html,Not announced; FAccT 2025's colloquium deadline was Feb 12
+facct27-craft,FAccT,FAccT 2027,Workshops,CRAFT session proposals,2027-03-25,Estimate,"Porto, June 21–24, 2027",https://facctconference.org/2027/cfp.html,Not announced; FAccT 2026's CRAFT deadline was Mar 25. CRAFT covers workshops and other interactive sessions
+facct28-papers,FAccT,FAccT 2028,Papers,Full papers,2027-11-02,Estimate,TBA,https://facctconference.org/2027/cfp.html,Estimate; FAccT moved its deadline two months earlier for 2027 and could move again
+haic27-abs,HAIC,HAIC 2027,Papers,Abstracts,2027-01-21,Confirmed,"Washington, DC, June 27–30, 2027",https://haic.cc/,First edition; submission portal opens Dec 2026
+haic27-papers,HAIC,HAIC 2027,Papers,Full papers,2027-01-28,Confirmed,"Washington, DC, June 27–30, 2027",https://haic.cc/,Also the Industry & Practice track; notification Apr 15. Demo and doctoral consortium dates TBA
+ic2s2-27-tut,IC2S2,IC2S2 2027,Other,Tutorial proposals,2027-01-22,Confirmed,"Milan, Jul 26–29, 2027",https://www.ic2s2-2027.org/,Submission opens Dec 7; notification Mar 15
+ic2s2-27-abs,IC2S2,IC2S2 2027,Papers,Abstracts,2027-02-12,Confirmed,"Milan, Jul 26–29, 2027",https://www.ic2s2-2027.org/,Submission opens Dec 7; notification Apr 16
+colm27-abs,COLM,COLM 2027,Papers,Abstracts,2027-03-25,Estimate,TBA,,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
+colm27-papers,COLM,COLM 2027,Papers,Full papers,2027-03-30,Estimate,TBA,,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
+acl27-ws,ACL,ACL 2027,Workshops,Workshop proposals (joint *ACL call),2026-09-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.eacl.org/calls/workshops/,Workshops run Aug 18–19; paper dates set by each workshop
+acl27-arr,ACL,ACL 2027,Papers,ARR submission,2027-01-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.aclweb.org/calls/main/,Commitment deadline TBA. Demos and Student Research Workshop dates not posted yet
+icml27-abs,ICML,ICML 2027,Papers,Abstracts,2027-01-14,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/Dates,New quota: max one paper if no co-author has published at a listed venue
+icml27-papers,ICML,ICML 2027,Papers,Full papers,2027-01-22,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/Dates,Reciprocal reviewing Feb 24–Mar 16
+icml27-position,ICML,ICML 2027,Papers,Position papers,2027-01-22,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/CallForPositionPapers,Submitted through the main track as a contribution type; same abstract deadline (Jan 14). Workshop call not posted yet
+neurips27-abs,NeurIPS,NeurIPS 2027,Papers,Abstracts,2027-05-14,Reported,"Europe, city TBA",https://www.opencurious.com/ai-conference-deadlines/neurips-2027,Not yet posted on neurips.cc
+neurips27-papers,NeurIPS,NeurIPS 2027,Papers,Full papers,2027-05-21,Reported,"Europe, city TBA",https://www.opencurious.com/ai-conference-deadlines/neurips-2027,Not yet posted on neurips.cc
+emnlp27-arr,EMNLP,EMNLP 2027,Papers,ARR submission,2027-05-25,Estimate,"Mexico or Central America, early Nov 2027",,"Not announced; estimate from EMNLP 2026's May 25 ARR deadline. Trackers report Riviera Maya, Mexico, which ACL has not posted"
+hcomp27-papers,HCOMP,HCOMP 2027,Papers,Full papers,2027-06-08,Estimate,"Tokyo, Sept 2027",https://hcomp.acm.org/2026/,Deadlines not announced; HCOMP 2026 took abstracts June 1 and papers June 8. HCOMP has confirmed Tokyo in September 2027
+cslaw27-papers,CS+Law,CS&Law 2027,Papers,Full papers,2026-10-20,Confirmed,"Chicago, Mar 23–25, 2027",https://computersciencelaw.org/2027-cfp,
+cslaw27-posters,CS+Law,CS&Law 2027,Posters & demos,Posters,2027-02-09,Confirmed,"Chicago, Mar 23–25, 2027",https://computersciencelaw.org/2027-cfp,Notification Feb 23; accepted posters get a 3-minute lightning talk
+cslaw28-papers,CS+Law,CS&Law 2028,Papers,Full papers,2027-10-20,Estimate,TBA,https://computersciencelaw.org/,Estimate from the 2027 Oct 20 deadline
+uist27-abs,UIST,UIST 2027,Papers,Abstracts,2027-03-31,Confirmed,"Vienna, Oct 27–29, 2027",https://uist.acm.org/,
+uist27-papers,UIST,UIST 2027,Papers,Full papers,2027-04-07,Confirmed,"Vienna, Oct 27–29, 2027",https://uist.acm.org/,Supplementary materials due Apr 9
+uist27-pd,UIST,UIST 2027,Posters & demos,Posters and demos,2027-07-09,Estimate,"Vienna, Oct 27–29, 2027",https://uist.acm.org/,"Not announced; UIST 2026 took posters, demos, visions and workshop proposals on July 10"
+uist27-ds,UIST,UIST 2027,Doctoral & student,Doctoral symposium,2027-07-09,Estimate,"Vienna, Oct 27–29, 2027",https://uist.acm.org/,Not announced; UIST 2026's doctoral symposium deadline was July 10
+aaai27-papers,AAAI,AAAI-27,Papers,Main track full papers,2026-07-28,Confirmed,"Montréal, Feb 16–23, 2027",https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/,Abstracts were due July 21; final decisions Nov 30
+aaai27-ws-org,AAAI,AAAI-27,Workshops,Workshop proposals,2026-08-28,Confirmed,"Montréal, Feb 16–23, 2027",https://aaai.org/conference/aaai/aaai-27/workshops-call/,
+aaai27-demos,AAAI,AAAI-27,Posters & demos,Demos,2026-09-18,Confirmed,"Montréal, Feb 16–23, 2027",https://aaai.org/conference/aaai/aaai-27/demonstration-call/,
+aaai27-dc,AAAI,AAAI-27,Doctoral & student,Doctoral Consortium,2026-10-13,Confirmed,"Montréal, Feb 16–23, 2027",https://aaai.org/conference/aaai/aaai-27/thirty-second-aaai-sigai-doctoral-consortium-call-for-proposals/,
+aaai27-ws-papers,AAAI,AAAI-27,Workshops,Workshop papers (suggested),2026-11-20,Confirmed,"Montréal, Feb 16–23, 2027",https://aaai.org/conference/aaai/aaai-27/aaai-27-workshop-program-list/,AAAI's suggested date; some of the 47 workshops may still be open
+aaai28-papers,AAAI,AAAI-28,Papers,Main track full papers,2027-07-27,Estimate,TBA,https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/,Estimate from AAAI-27's July 28 deadline; abstracts usually a week earlier
+cscw-rolling,CSCW,CSCW 2027 onward,Papers,Papers (rolling),,Rolling,"Philadelphia, Oct 16–20, 2027",https://cscw.acm.org/rolling.html,No deadlines: submit to PACM HCI/CSCW whenever ready and present once accepted
+cscw27-pd,CSCW,CSCW 2027,Posters & demos,Posters and demos,2027-05-14,Estimate,"Philadelphia, Oct 16–20, 2027",https://cscw.acm.org/2027/,Not announced; CSCW 2026 took demos on May 15
+cscw27-dc,CSCW,CSCW 2027,Doctoral & student,Doctoral consortium,2027-05-14,Estimate,"Philadelphia, Oct 16–20, 2027",https://cscw.acm.org/2027/,Not announced; CSCW 2026's doctoral consortium deadline was May 15
+iclr27-abs,ICLR,ICLR 2027,Papers,Abstracts,2026-09-18,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForPapers,ICLR's author guidelines page still lists Sep 11; its call for papers and dates page say Sep 18
+iclr27-papers,ICLR,ICLR 2027,Papers,Full papers,2026-09-25,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForPapers,ICLR's author guidelines page still lists Sep 16; its call for papers and dates page say Sep 25. Decisions Dec 16
+iclr27-ws-org,ICLR,ICLR 2027,Workshops,Workshop proposals,2026-10-09,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForWorkshops,
+iclr27-ws-papers,ICLR,ICLR 2027,Workshops,Workshop papers (suggested),2027-02-01,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForWorkshops,ICLR's suggested date; each workshop sets its own. Workshops must notify authors by Feb 26
+iclr28-abs,ICLR,ICLR 2028,Papers,Abstracts,2027-09-17,Estimate,TBA,https://iclr.cc/Conferences/2027/CallForPapers,"Estimate from ICLR 2027 (abstracts Sep 18, papers Sep 25)"
+iclr28-papers,ICLR,ICLR 2028,Papers,Full papers,2027-09-24,Estimate,TBA,https://iclr.cc/Conferences/2027/CallForPapers,"Estimate from ICLR 2027 (abstracts Sep 18, papers Sep 25)"
+aies27-abs,AIES,AIES 2027,Papers,Abstracts,2027-05-13,Estimate,TBA,https://www.aies-conference.com/,Not announced; AIES 2026 took abstracts May 14 and papers May 21
+aies27-papers,AIES,AIES 2027,Papers,Full papers,2027-05-20,Estimate,TBA,https://www.aies-conference.com/,Not announced; AIES 2026 took abstracts May 14 and papers May 21. AIES also runs a student track
