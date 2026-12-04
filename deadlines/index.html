@@ -80,6 +80,32 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 .cd-tznote{margin:8px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .cd td.date .t{display:block;color:var(--color-fg-muted);font-size:12px}
 .cd td.track{color:var(--color-fg-muted);white-space:nowrap;font-size:13px}
+.cd-nav{display:flex;gap:4px;flex-wrap:wrap}
+.cd-nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--color-fg-muted)}
+.cd-nav a[aria-current=page]{background:var(--color-panel);color:var(--color-fg);font-weight:600;border:1px solid var(--color-border-line)}
+.cd-more{margin-top:var(--cds-gap-lg)}
+.cal-bar{display:flex;align-items:center;gap:8px;margin:var(--cds-gap-xl) 0 var(--cds-gap-sm);flex-wrap:wrap}
+.cal-bar h2{margin:0 auto 0 0 !important;min-width:9em}
+.cal-btn{font:inherit;font-size:14px;min-height:36px;padding:4px 14px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.cal-btn:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--color-border-line);border-left:1px solid var(--color-border-line)}
+.cal-dow{font-size:12px;color:var(--color-fg-muted);padding:6px 8px;border-right:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line)}
+.cal-cell{min-height:104px;padding:6px;border-right:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal-cell.out{background:var(--color-panel);opacity:.55}
+.cal-num{font-size:12px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.cal-cell.today .cal-num{display:inline-block;background:var(--s0);color:#fff;border-radius:999px;padding:0 7px;align-self:flex-start}
+.cal-ev{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:5px;border-left:3px solid var(--s2);background:var(--color-panel);color:var(--color-fg);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-ev.Confirmed{border-left-color:var(--s0)}
+.cal-ev.Reported{border-left-color:var(--s1)}
+.cal-ev.Estimate{border-left-style:dashed}
+.cal-ev.past{opacity:.45}
+.cal-conf{display:block;font-size:12px;line-height:1.3;padding:2px 6px;border-radius:5px;color:var(--color-fg-muted);border:1px dashed var(--color-border-line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-conf.first{color:var(--color-fg);border-style:solid}
+.cal-agenda{list-style:none;margin:0;padding:0}
+.cal-agenda li.day{padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.cal-agenda .d{font-size:13px;font-weight:600;margin-bottom:4px}
+.cal-agenda .cal-ev,.cal-agenda .cal-conf{white-space:normal;margin-top:4px}
+.cal-empty{color:var(--color-fg-muted);padding:16px 0}
 .cd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg);max-width:72ch}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -159,7 +185,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 </head>
 <body>
 <div class="page">
-<div class="topbar"><a href="https://merylye.github.io/">← Meryl Ye</a><span>Updated Dec 4, 2026</span></div>
+<div class="topbar"><a href="https://merylye.github.io/">← Meryl Ye</a><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/" aria-current="page">Upcoming</a><a href="/deadlines/calendar/">Calendar</a><a href="/deadlines/past/">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
 <div class="cd">
   <header id="summary">
     <h1 class="cd-title">Conference deadlines</h1>
@@ -233,15 +259,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     </div>
   </section>
 
-  <details id="passed">
-    <summary>Deadlines already passed</summary>
-    <div class="cd-scroll">
-      <table data-source="passed" data-row-key="id">
-        <thead><tr><th data-field="date">Date</th><th data-field="venue">Venue</th><th data-field="milestone">Deadline</th><th data-field="track">Track</th><th data-field="status">Status</th><th data-field="note">Notes</th></tr></thead>
-        <tbody data-draw="past-rows"></tbody>
-      </table>
-    </div>
-  </details>
+  <p class="cd-more">See the <a href="/deadlines/calendar/">calendar</a> or the <a href="/deadlines/past/">deadlines that have already passed</a>.</p>
 
   <p class="cd-foot">Deadlines are 11:59 pm Anywhere on Earth unless the venue says otherwise, shown in the time zone you pick above. Estimates repeat the previous cycle's date and should be replaced once each call for papers is out.</p>
 </div>
@@ -314,7 +332,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     b.addEventListener('click', () => {
       window.cdTrack = b.dataset.track || '';
       document.querySelectorAll('#track-filter .cd-chip').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      ['up-rows', 'past-rows', 'timeline'].forEach((n) => dash.draw(n));
+      ['up-rows', 'past-rows', 'timeline', 'calendar', 'cal-title'].forEach((n) => dash.draw(n));
     });
   });
 
