@@ -18,6 +18,6 @@ layout: default
     {% endif %}
   </div>
 </section>
-<div class="home-body">
+<div class="wrap home-body">
   {% for part in parts offset: 2 %}{{ part }}{% unless forloop.last %}</p>{% endunless %}{% endfor %}
 </div>
