@@ -1,0 +1,10 @@
+{% comment %} Responsive image: webp copies made by jekyll-imagemagick, original as fallback. {% endcomment %}
+{% assign ext = include.path | split: '.' | last %}
+{% assign extlen = ext.size | plus: 1 %}{% assign baselen = include.path.size | minus: extlen %}{% assign base = include.path | slice: 0, baselen %}
+<picture>
+  {% if site.imagemagick.enabled %}
+    <source type="image/webp" sizes="{{ include.sizes | default: '(max-width: 800px) 100vw, 800px' }}"
+      srcset="{% for w in site.imagemagick.widths %}{{ base | append: '-' | append: w | append: '.webp' | relative_url }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+  {% endif %}
+  <img src="{{ include.path | relative_url }}" alt="{{ include.alt }}"{% if include.class %} class="{{ include.class }}"{% endif %} loading="{{ include.loading | default: 'lazy' }}"{% if include.width %} width="{{ include.width }}"{% endif %}{% if include.height %} height="{{ include.height }}"{% endif %}>
+</picture>

@@ -4,6 +4,8 @@ title: calendar
 permalink: /calendar/
 description: ""
 nav: false
+sitemap: false
+noindex: true
 ---
 This page is intended for colleagues to view my availability. Please do not share this link widely.
 

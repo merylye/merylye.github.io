@@ -1,3 +1,7 @@
+---
+# Built by Jekyll so it can share the site header and footer.
+sitemap: true
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,8 +9,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deadline calendar · Meryl Ye</title>
 <meta name="description" content="Submission deadlines and conference dates for HCI, NLP, ML and computational social science venues, tracked by Meryl Ye.">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/css/main.css">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --color-fg:#1c1c1e;--color-fg-muted:#5d5f63;--color-bg:#ffffff;--color-panel:#f6f6f3;--color-border-line:#e2e2de;
 --color-ok:#1d7448;--color-warn:#9a5600;--color-bad:#b3261e;
 --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -16,12 +22,6 @@
 --cds-chart-grid:#ebebe8;--cds-chart-axis:#c8c8c4;--cds-chart-reference:#8b8b87;--cds-text-secondary:#5d5f63;
 --cds-surface-popover:#ffffff;--cds-border:#d9d9d5;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);
 --s0:#2b62d9;--s1:#c96d00;--s2:#6b7280}
-@media (prefers-color-scheme:dark){:root{
---color-fg:#ececea;--color-fg-muted:#a4a6aa;--color-bg:#151517;--color-panel:#1f1f22;--color-border-line:#333337;
---color-ok:#5fc48d;--color-warn:#e0a548;--color-bad:#f08a80;
---cds-chart-grid:#2a2a2e;--cds-chart-axis:#45454a;--cds-chart-reference:#8b8b90;--cds-text-secondary:#a4a6aa;
---cds-surface-popover:#242428;--cds-border:#3a3a3f;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);
---s0:#6d9bff;--s1:#f0a040;--s2:#9aa1ad}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans);overflow-x:clip}
 .page{max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 48px}
@@ -108,6 +108,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 .cal-empty{color:var(--color-fg-muted);padding:16px 0}
 .cd-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg);max-width:72ch}
 </style>
+<link rel="stylesheet" href="/assets/css/deadlines.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
 (function () {
@@ -183,9 +184,10 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 })();
 </script>
 </head>
-<body>
+<body class="deadlines-page">
+{% include header.liquid %}
 <div class="page">
-<div class="topbar"><a href="https://merylye.github.io/">← Meryl Ye</a><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/">Upcoming</a><a href="/deadlines/calendar/" aria-current="page">Calendar</a><a href="/deadlines/past/">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
+<div class="topbar"><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/">Upcoming</a><a href="/deadlines/calendar/" aria-current="page">Calendar</a><a href="/deadlines/past/">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
 <div class="cd">
   <header id="summary">
     <h1 class="cd-title">Deadline calendar</h1>
@@ -587,5 +589,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 }
 window.cdStart();
 </script>
+{% include footer.liquid %}
+{% include analytics.liquid %}
 </body>
 </html>

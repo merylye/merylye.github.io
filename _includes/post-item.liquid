@@ -1,0 +1,11 @@
+{% assign p = include.post %}
+{% assign mins = p.content | number_of_words | divided_by: 180 | plus: 1 %}
+<li data-title="{{ p.title | downcase | escape }}">
+  <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+  <p class="post-meta">{{ mins }} min read · {{ p.date | date: '%B %-d, %Y' }}</p>
+  {% if p.tags.size > 0 %}
+    <ul class="tags" aria-label="Tags">
+      {% for t in p.tags %}<li><a class="tag-link" href="{{ t | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">#{{ t }}</a></li>{% endfor %}
+    </ul>
+  {% endif %}
+</li>

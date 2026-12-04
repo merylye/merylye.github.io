@@ -1,0 +1,159 @@
+/* Deadlines pages: site font and header, with more color than the rest of the site. */
+:root {
+  --font-anthropic-sans: "Atkinson Hyperlegible Next", Arial, Helvetica, sans-serif;
+  --font-anthropic-serif: "Atkinson Hyperlegible Next", Arial, Helvetica, sans-serif;
+  --color-fg: #111111;
+  --color-fg-muted: #555555;
+  --color-panel: #f4f4f4;
+  --color-border-line: #e0e0e0;
+  /* status colors, shared by the timeline dots and the status labels */
+  --s0: #1d7a46;
+  --s1: #b45309;
+  --s2: #6b7280;
+  /* track colors */
+  --t-papers: #2563eb;
+  --t-posters: #0b6e62;
+  --t-workshops: #7c3aed;
+  --t-doctoral: #c2410c;
+  --t-other: #6b7280;
+}
+body {
+  font-family: var(--font-anthropic-sans);
+}
+.deadlines-page .page {
+  padding-top: 2.5rem;
+}
+.cd-title {
+  font-weight: 400;
+}
+.cd p {
+  margin-bottom: 0;
+}
+.cd-tile .n {
+  font-weight: 600;
+}
+
+/* Track chips get a colored dot */
+#track-filter .cd-chip[data-track]::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: 1px;
+  background: var(--tc, #111111);
+}
+#track-filter .cd-chip[data-track=""]::before {
+  display: none;
+}
+[data-track="Papers"] { --tc: var(--t-papers); }
+[data-track="Posters & demos"] { --tc: var(--t-posters); }
+[data-track="Workshops"] { --tc: var(--t-workshops); }
+[data-track="Doctoral & student"] { --tc: var(--t-doctoral); }
+[data-track="Other"] { --tc: var(--t-other); }
+#track-filter .cd-chip[data-track]:not([data-track=""]) {
+  border-color: var(--tc);
+}
+#track-filter .cd-chip[aria-pressed="true"]:not([data-track=""]) {
+  background: var(--tc);
+  border-color: var(--tc);
+  color: #ffffff;
+}
+#track-filter .cd-chip[aria-pressed="true"]::before {
+  background: #ffffff;
+}
+
+/* Status labels */
+.cd-pill {
+  border: 0;
+  font-weight: 600;
+  padding: 2px 10px;
+}
+.cd-pill.Confirmed { color: #166534; background: #e7f6ec; }
+.cd-pill.Reported { color: #92400e; background: #fdf3e1; }
+.cd-pill.Estimate,
+.cd-pill.Rolling { color: #4b5563; background: #f1f1f1; border: 1px dashed #9ca3af; }
+
+/* Upcoming list, grouped by month */
+.dl-month {
+  margin: 1.25rem 0 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--color-panel);
+  border-radius: 6px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.dl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dl-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.875rem 0.375rem;
+  border-bottom: 1px solid var(--color-border-line);
+}
+.dl-count {
+  flex: 0 0 4.75rem;
+  text-align: center;
+}
+.dl-count .n {
+  display: block;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dl-count .u {
+  font-size: 0.75rem;
+  color: var(--color-fg-muted);
+}
+.dl-item.soon .dl-count .n {
+  color: #b91c1c;
+}
+.dl-main {
+  flex: 1;
+  min-width: 0;
+}
+.dl-title {
+  font-size: 1.125rem;
+}
+.dl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  margin-top: 0.25rem;
+}
+.dl-track {
+  font-weight: 600;
+  color: var(--tc, #111111);
+}
+.dl-track::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--tc, #111111);
+}
+.dl-note {
+  font-size: 0.875rem;
+  color: var(--color-fg-muted);
+  margin-top: 0.25rem;
+}
+.dl-empty {
+  color: var(--color-fg-muted);
+  padding: 1rem 0;
+}
+.deadlines-page .page {
+  max-width: 72.5rem;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}

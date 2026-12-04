@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<div class="wrap page">
+  <header class="blog-head">
+    <div>
+      <h1>{{ site.blog_name }}</h1>
+      <p>{{ site.blog_description }}</p>
+    </div>
+    <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="96" height="96">
+  </header>
+  <div class="with-sidebar">
+    <div class="primary">
+      <ul class="post-list" id="post-list">
+        {% for post in site.posts %}{% include post-item.liquid post=post %}{% endfor %}
+      </ul>
+      <p class="no-results" id="no-results" hidden>No posts match that search.</p>
+    </div>
+    <aside class="sidebar" aria-label="Browse posts">
+      <div class="search">
+        <label class="visually-hidden" for="post-search">Search posts</label>
+        <input id="post-search" type="search" placeholder="Search posts" autocomplete="off">
+      </div>
+      {% assign this_year = site.time | date: '%Y' %}
+      {% include blog-sidebar-lists.liquid open_year=this_year %}
+    </aside>
+  </div>
+</div>
+<script>
+  (function () {
+    var input = document.getElementById("post-search");
+    var items = document.querySelectorAll("#post-list > li");
+    var none = document.getElementById("no-results");
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      items.forEach(function (li) {
+        var hit = !q || li.dataset.title.indexOf(q) !== -1 || li.textContent.toLowerCase().indexOf(q) !== -1;
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      none.hidden = shown !== 0;
+    });
+  })();
+</script>
