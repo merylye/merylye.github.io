@@ -28,23 +28,20 @@ All of my endeavors are in pursuit of understanding:
 
 My work spans research and public engagement.
 
-<details markdown="1">
-<summary>See what this includes</summary>
-
-- I run RCTs to test how model behaviors affect people, so we know how models should be built (trained, tuned, and instructed).
-- I develop valid measures of AI behaviors, their effects on people, and the dynamics between them.
-- I run field studies and analyze chatlogs to understand what actually happens in the wild.
-- I conduct qualitative and ethnographic studies to understand how people adopt AI in context.
-- I study how people perceive AI, how company marketing and broader culture shape those perceptions, and which lessons from prior media and technology studies transfer to AI.
-- I build tools that give users more transparency and agency over their AI use.
-- I work on AI literacy so people understand the benefits, risks, and tradeoffs of the systems they choose to use.
-- I engage with companies, developers, and policymakers to put research into practice.
-- I engage with clinicians, therapists, and teachers whose roles are being changed by the socioemotional effects of AI.
-- I talk with users "on the ground" to understand how AI is affecting them.
-- I mentor researchers and work with other researchers on the complex dimensions of evaluating and building safe AI.
-- I try to build bridges between disciplines and stakeholder groups.
-
-</details>
+<ul class="two-col">
+  <li>RCTs on how model behaviors affect people</li>
+  <li>Valid measures of AI behaviors and their effects</li>
+  <li>Field studies and chatlog analysis</li>
+  <li>Qualitative and ethnographic studies of AI adoption</li>
+  <li>How people perceive AI, and how marketing and culture shape it</li>
+  <li>Tools for user transparency and agency</li>
+  <li>AI literacy</li>
+  <li>Putting research into practice with companies, developers, and policymakers</li>
+  <li>Working with clinicians, therapists, and teachers</li>
+  <li>Talking with users “on the ground”</li>
+  <li>Mentoring researchers</li>
+  <li>Building bridges between disciplines and stakeholder groups</li>
+</ul>
 
 <br>
 

@@ -728,3 +728,16 @@ ol.bibliography > li {
   font-size: inherit;
   font-weight: 400;
 }
+
+/* Two-column bulleted list (About page) */
+.two-col {
+  columns: 2 15rem;
+  column-gap: 2.5rem;
+  padding-left: 1.25rem;
+}
+.two-col li {
+  break-inside: avoid;
+  padding: 0.125rem 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
