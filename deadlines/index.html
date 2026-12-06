@@ -12,6 +12,10 @@ sitemap: false
 <title>Conference deadlines · Meryl Ye</title>
 <meta name="description" content="Submission deadlines and conference dates for HCI, NLP, ML and computational social science venues, tracked by Meryl Ye.">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="manifest" href="/deadlines/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="/deadlines/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Deadlines">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
 :root{color-scheme:light;
@@ -188,6 +192,21 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 </head>
 <body class="deadlines-page">
 {% include header.liquid %}
+<p class="dl-offline" id="dl-offline" hidden>You're offline. These are the deadlines saved the last time you were online.</p>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/deadlines/sw.js", { scope: "/deadlines/" }).catch(function () {});
+    });
+  }
+  (function () {
+    var note = document.getElementById("dl-offline");
+    function update() { note.hidden = navigator.onLine; }
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    update();
+  })();
+</script>
 <div class="page">
 <div class="topbar"><nav class="cd-nav" aria-label="Deadline pages"><a href="/deadlines/" aria-current="page">Upcoming</a><a href="/deadlines/calendar/">Calendar</a><a href="/deadlines/past/">Past deadlines</a></nav><span>Updated Dec 4, 2026</span></div>
 <div class="cd">

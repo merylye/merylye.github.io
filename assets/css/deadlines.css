@@ -157,3 +157,14 @@ body {
   padding-left: var(--gutter);
   padding-right: var(--gutter);
 }
+
+/* Shown in the installed app when there's no connection */
+.dl-offline {
+  max-width: 72.5rem;
+  margin: 1rem auto 0;
+  padding: 0.625rem var(--gutter);
+  background: #fdf3e1;
+  color: #92400e;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
