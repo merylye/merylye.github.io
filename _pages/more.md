@@ -9,6 +9,6 @@ children:
   - title: blog
     permalink: /blog/
   - title: divider
-  - title: other
+  - title: side quests
     permalink: /other/
 ---
