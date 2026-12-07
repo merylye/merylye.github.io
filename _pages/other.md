@@ -1,6 +1,6 @@
 ---
 layout: page
-title: other
+title: side quests
 permalink: /other/
 description: ""
 nav: false
