@@ -328,6 +328,19 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     </div>
     <div data-draw="calendar" data-source="deadlines conferences"></div>
   </section>
+  <section id="timeline">
+    <h2>Every deadline and conference, one row per venue</h2>
+    <div class="cd-legend">
+      <span><i class="cd-sw" data-i="0"></i>Confirmed on the venue's site</span>
+      <span><i class="cd-sw" data-i="1"></i>Reported elsewhere, not yet official</span>
+      <span><i class="cd-sw hollow" data-i="2"></i>Estimate from the last cycle</span>
+      <span><i class="cd-dia" data-i="0"></i>Conference dates (hollow if estimated), labeled with the city where the venue has confirmed it</span>
+      <span><i class="cd-today"></i>Today</span>
+      <span>Faded dots have passed</span>
+    </div>
+    <div class="cd-fig" data-draw="timeline" data-source="deadlines conferences"></div>
+    <p class="cd-foot" id="timeline-note">Rows follow the sort choice on the Upcoming page. By default, venues are ordered by their next upcoming deadline.</p>
+  </section>
   <p class="cd-foot">Deadlines are 11:59 pm Anywhere on Earth unless the venue says otherwise, shown in the time zone you pick above. Estimates repeat the previous cycle's date and should be replaced once each call for papers is out.</p>
 </div>
 <footer class="site-foot">
