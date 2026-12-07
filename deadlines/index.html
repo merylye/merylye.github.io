@@ -118,9 +118,11 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
 (function () {
-  var STORE = 'merylye-deadlines-v1';
+  var STORE = 'merylye-deadlines-v2';
+  // Conferences hidden until switched on with the conference buttons.
+  var DEFAULT_HIDE = window.cdDefaultHide = 'WWW,IC2S2,ACL,NeurIPS,CS+Law,ICLR,AIES';
   var FILES = {deadlines: 'conference-deadlines.csv', conferences: 'conferences.csv'};
-  var params = {hide: '', sort: 'date'};
+  var params = {hide: DEFAULT_HIDE, sort: 'date'};
   try { var saved = JSON.parse(localStorage.getItem(STORE) || '{}'); if (saved && typeof saved === 'object') { for (var k in saved) params[k] = saved[k]; } } catch (e) {}
   var sources = {}, calcs = {}, calcOrder = [], draws = {};
   Object.keys(FILES).forEach(function (id) { sources[id] = {status: 'loading', data: []}; });
@@ -146,7 +148,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     loader: function () {},
     params: function () { return params; },
     setParams: function (p) { for (var k in p) params[k] = p[k]; try { localStorage.setItem(STORE, JSON.stringify(params)); } catch (e) {} recompute(); redraw(); },
-    resetParams: function () { params = {hide: '', sort: 'date'}; try { localStorage.removeItem(STORE); } catch (e) {} recompute(); redraw(); },
+    resetParams: function () { params = {hide: DEFAULT_HIDE, sort: 'date'}; try { localStorage.removeItem(STORE); } catch (e) {} recompute(); redraw(); },
     setLink: function () {}, refresh: function () {},
     draw: function (name, fn) { if (fn) { draws[name] = fn; } else { runDraw(name); } },
     onData: function (fn) { try { fn(); } catch (e) { console.error(e); } }
@@ -229,6 +231,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     </div>
     <div class="cd-filter" id="venue-filter" role="group" aria-label="Choose conferences">
       <span class="lab">Conferences</span>
+      <button type="button" class="cd-link" id="venues-radar">My radar</button>
       <button type="button" class="cd-link" id="venues-all">Show all</button>
       <button type="button" class="cd-link" id="venues-none">Hide all</button>
     </div>
@@ -357,6 +360,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   const hiddenSet = () => new Set(String(dash.params().hide || '').split(',').filter(Boolean));
   const setHidden = (set) => dash.setParams({hide: [...set].join(',')});
   const allVenues = () => { const s = dash.data('deadlines'); return s.status === 'ok' ? [...new Set(s.data.map((r) => r.venue).filter(Boolean))] : []; };
+  document.querySelectorAll('#venues-radar').forEach((b) => b.addEventListener('click', () => setHidden(new Set(window.cdDefaultHide.split(',')))));
   document.querySelectorAll('#venues-all').forEach((b) => b.addEventListener('click', () => setHidden(new Set())));
   document.querySelectorAll('#venues-none').forEach((b) => b.addEventListener('click', () => setHidden(new Set(allVenues()))));
   const sortKey = () => { const v = dash.params().sort; return ['date', 'venue', 'conference', 'track', 'status'].includes(v) ? v : 'date'; };
