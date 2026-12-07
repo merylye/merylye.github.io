@@ -9,6 +9,7 @@ layout: default
       {% if page.subtitle %}<p class="pronouns">{{ page.subtitle }}</p>{% endif %}
       {{ parts[0] }}</p>
       {{ parts[1] }}</p>
+      {{ parts[2] }}</p>
     </div>
     {% if page.profile.image %}
       <div class="intro-photo">
@@ -19,5 +20,5 @@ layout: default
   </div>
 </section>
 <div class="wrap home-body">
-  {% for part in parts offset: 2 %}{{ part }}{% unless forloop.last %}</p>{% endunless %}{% endfor %}
+  {% for part in parts offset: 3 %}{{ part }}{% unless forloop.last %}</p>{% endunless %}{% endfor %}
 </div>
