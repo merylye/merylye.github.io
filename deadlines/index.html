@@ -118,10 +118,16 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script>
 (function () {
-  var STORE = 'merylye-deadlines-v1';
+  var STORE = 'merylye-deadlines-v2';
+  // Which conferences start shown comes from radar.csv (radar = yes/no). Edit that file to change it.
+  var RADAR = 'radar.csv';
+  window.cdDefaultHide = '';
   var FILES = {deadlines: 'conference-deadlines.csv', conferences: 'conferences.csv'};
   var params = {hide: '', sort: 'date'};
-  try { var saved = JSON.parse(localStorage.getItem(STORE) || '{}'); if (saved && typeof saved === 'object') { for (var k in saved) params[k] = saved[k]; } } catch (e) {}
+  // Only settings the visitor changes are saved, so edits to radar.csv still reach them.
+  var mine = {};
+  try { var saved = JSON.parse(localStorage.getItem(STORE) || '{}'); if (saved && typeof saved === 'object') { mine = saved; for (var k in saved) params[k] = saved[k]; } } catch (e) {}
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(mine)); } catch (e) {} }
   var sources = {}, calcs = {}, calcOrder = [], draws = {};
   Object.keys(FILES).forEach(function (id) { sources[id] = {status: 'loading', data: []}; });
   function recompute() {
@@ -145,8 +151,9 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     calc: function (id, o) { calcs[id] = {inputs: o.inputs, fn: o.fn, state: {status: 'loading', data: null}}; calcOrder.push(id); },
     loader: function () {},
     params: function () { return params; },
-    setParams: function (p) { for (var k in p) params[k] = p[k]; try { localStorage.setItem(STORE, JSON.stringify(params)); } catch (e) {} recompute(); redraw(); },
-    resetParams: function () { params = {hide: '', sort: 'date'}; try { localStorage.removeItem(STORE); } catch (e) {} recompute(); redraw(); },
+    setParams: function (p) { for (var k in p) { params[k] = p[k]; mine[k] = p[k]; } save(); recompute(); redraw(); },
+    useRadar: function () { delete mine.hide; save(); params.hide = window.cdDefaultHide; recompute(); redraw(); },
+    resetParams: function () { params = {hide: window.cdDefaultHide, sort: 'date'}; mine = {}; try { localStorage.removeItem(STORE); } catch (e) {} recompute(); redraw(); },
     setLink: function () {}, refresh: function () {},
     draw: function (name, fn) { if (fn) { draws[name] = fn; } else { runDraw(name); } },
     onData: function (fn) { try { fn(); } catch (e) { console.error(e); } }
@@ -171,8 +178,20 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   function parse(text) {
     return d3.csvParse(text, function (r) { for (var k in r) if (r[k] === '') r[k] = null; return r; });
   }
+  function applyRadar(text) {
+    var off = parse(text).filter(function (r) { return String(r.radar || '').trim().toLowerCase() === 'no'; }).map(function (r) { return String(r.venue).trim(); });
+    window.cdDefaultHide = off.join(',');
+    if (!('hide' in mine)) params.hide = window.cdDefaultHide;
+  }
   function load() {
     redraw();
+    fetch(RADAR, {cache: 'no-cache'})
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(applyRadar)
+      .catch(function (e) { console.error(e); })
+      .then(loadData);
+  }
+  function loadData() {
     Object.keys(FILES).forEach(function (id) {
       fetch(FILES[id], {cache: 'no-cache'})
         .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
@@ -229,6 +248,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     </div>
     <div class="cd-filter" id="venue-filter" role="group" aria-label="Choose conferences">
       <span class="lab">Conferences</span>
+      <button type="button" class="cd-link" id="venues-radar">My radar</button>
       <button type="button" class="cd-link" id="venues-all">Show all</button>
       <button type="button" class="cd-link" id="venues-none">Hide all</button>
     </div>
@@ -357,6 +377,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
   const hiddenSet = () => new Set(String(dash.params().hide || '').split(',').filter(Boolean));
   const setHidden = (set) => dash.setParams({hide: [...set].join(',')});
   const allVenues = () => { const s = dash.data('deadlines'); return s.status === 'ok' ? [...new Set(s.data.map((r) => r.venue).filter(Boolean))] : []; };
+  document.querySelectorAll('#venues-radar').forEach((b) => b.addEventListener('click', () => dash.useRadar()));
   document.querySelectorAll('#venues-all').forEach((b) => b.addEventListener('click', () => setHidden(new Set())));
   document.querySelectorAll('#venues-none').forEach((b) => b.addEventListener('click', () => setHidden(new Set(allVenues()))));
   const sortKey = () => { const v = dash.params().sort; return ['date', 'venue', 'conference', 'track', 'status'].includes(v) ? v : 'date'; };

@@ -12,7 +12,8 @@ Meryl Ye's personal website, built with [Jekyll](https://jekyllrb.com/) and a sm
 | Papers on the research page | `_bibliography/papers.bib` (`selected = {true}` shows a paper) |
 | Layouts and shared pieces | `_layouts/`, `_includes/` |
 | Styles | `assets/css/main.css` (one plain CSS file) |
-| Conference deadlines | `deadlines/` (data in the two CSV files) |
+| Conference deadlines | `deadlines/` (data in `conference-deadlines.csv` and `conferences.csv`) |
+| Conferences shown by default on the deadlines pages | `deadlines/radar.csv` (`yes` shows, `no` hides) |
 
 ## Preview locally
 

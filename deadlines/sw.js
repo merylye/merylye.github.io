@@ -2,9 +2,9 @@
 // Pages and CSV data: try the network first so deadlines stay current, and fall
 // back to the saved copy when offline. Styles, fonts and libraries: use the saved
 // copy right away and refresh it in the background.
-const CACHE = "deadlines-v1";
+const CACHE = "deadlines-v2";
 const PAGES = ["/deadlines/", "/deadlines/calendar/", "/deadlines/past/"];
-const DATA = ["/deadlines/conference-deadlines.csv", "/deadlines/conferences.csv"];
+const DATA = ["/deadlines/conference-deadlines.csv", "/deadlines/conferences.csv", "/deadlines/radar.csv"];
 const STATIC = [
   "/assets/css/main.css",
   "/assets/css/deadlines.css",
