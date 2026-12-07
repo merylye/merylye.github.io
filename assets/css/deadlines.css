@@ -168,3 +168,13 @@ body {
   font-size: 0.9375rem;
   font-weight: 600;
 }
+
+/* Upcoming list sits right under the title; filters follow it */
+#upcoming-list {
+  margin-top: 0.5rem;
+}
+#controls {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border-line);
+}
