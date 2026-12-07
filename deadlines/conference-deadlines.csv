@@ -35,10 +35,10 @@ haic27-abs,HAIC,HAIC 2027,Papers,Abstracts,2027-01-21,Confirmed,"Washington, DC,
 haic27-papers,HAIC,HAIC 2027,Papers,Full papers,2027-01-28,Confirmed,"Washington, DC, June 27–30, 2027",https://haic.cc/,Also the Industry & Practice track; notification Apr 15. Demo and doctoral consortium dates TBA
 ic2s2-27-tut,IC2S2,IC2S2 2027,Other,Tutorial proposals,2027-01-22,Confirmed,"Milan, Jul 26–29, 2027",https://www.ic2s2-2027.org/,Submission opens Dec 7; notification Mar 15
 ic2s2-27-abs,IC2S2,IC2S2 2027,Papers,Abstracts,2027-02-12,Confirmed,"Milan, Jul 26–29, 2027",https://www.ic2s2-2027.org/,Submission opens Dec 7; notification Apr 16
-colm27-abs,COLM,COLM 2027,Papers,Abstracts,2027-03-25,Estimate,TBA,,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
-colm27-papers,COLM,COLM 2027,Papers,Full papers,2027-03-30,Estimate,TBA,,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
-acl27-ws,ACL,ACL 2027,Workshops,Workshop proposals (joint *ACL call),2026-09-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.eacl.org/calls/workshops/,Workshops run Aug 18–19; paper dates set by each workshop
-acl27-arr,ACL,ACL 2027,Papers,ARR submission,2027-01-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.aclweb.org/calls/main/,Commitment deadline TBA. Demos and Student Research Workshop dates not posted yet
+colm27-abs,COLM,COLM 2027,Papers,Abstracts,2027-03-25,Estimate,TBA,https://colm.cc/,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
+colm27-papers,COLM,COLM 2027,Papers,Full papers,2027-03-30,Estimate,TBA,https://colm.cc/,Not announced; COLM 2026 took abstracts Mar 26 and papers Mar 31
+acl27-ws,ACL,ACL 2027,Workshops,Workshop proposals (joint *ACL call),2026-09-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.eacl.org/calls/workshops/,25 accepted workshops are listed and run Aug 18–19; paper dates set by each workshop
+acl27-arr,ACL,ACL 2027,Papers,ARR submission,2027-01-04,Confirmed,"Kyoto, Aug 17–22, 2027",https://2027.aclweb.org/calls/main/,"Commitment deadline Mar 15. Demos, Student Research Workshop and tutorial calls say coming soon"
 icml27-abs,ICML,ICML 2027,Papers,Abstracts,2027-01-14,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/Dates,New quota: max one paper if no co-author has published at a listed venue
 icml27-papers,ICML,ICML 2027,Papers,Full papers,2027-01-22,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/Dates,Reciprocal reviewing Feb 24–Mar 16
 icml27-position,ICML,ICML 2027,Papers,Position papers,2027-01-22,Confirmed,"Rio de Janeiro, Jul 31–Aug 6, 2027",https://icml.cc/Conferences/2027/CallForPositionPapers,Submitted through the main track as a contribution type; same abstract deadline (Jan 14). Workshop call not posted yet
