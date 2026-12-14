@@ -1,7 +1,7 @@
 id,venue,edition,start,end,status,location,link,note,city
 aaai27,AAAI,AAAI-27,2027-02-16,2027-02-23,Confirmed,"Montréal, Canada",https://aaai.org/conference/aaai/aaai-27/,,Montréal
 cslaw27,CS+Law,CS&Law 2027,2027-03-23,2027-03-25,Confirmed,"Northwestern University, Chicago",https://computersciencelaw.org/2027-cfp,,Chicago
-iclr27,ICLR,ICLR 2027,2027-04-26,2027-04-30,Confirmed,"California, USA",https://iclr.cc/Conferences/2027/Dates,"Main conference Apr 26–28, workshops Apr 28–30. ICLR's site says California; trackers report Moscone Center, San Francisco",
+iclr27,ICLR,ICLR 2027,2027-04-26,2027-04-30,Confirmed,"California, USA",https://iclr.cc/Conferences/2027/Dates,"Main conference Apr 26–28, workshops Apr 29–30. ICLR's dates page says the location is still to be announced; its workshop call says San Francisco",
 chi27,CHI,CHI 2027,2027-05-10,2027-05-14,Confirmed,"David L. Lawrence Convention Center, Pittsburgh",https://chi2027.acm.org/,,Pittsburgh
 www27,WWW,WWW 2027,2027-05-10,2027-05-14,Confirmed,"Dublin, Ireland",https://www2027.thewebconf.org/,,Dublin
 icwsm27,ICWSM,ICWSM 2027,2027-05-27,,Reported,"Edinburgh, UK",https://www.icwsm.org/2027/,ICWSM has said only May 2027; the May 27 start comes from a conference listing site,Edinburgh
