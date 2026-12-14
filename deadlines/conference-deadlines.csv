@@ -22,9 +22,13 @@ www27-abs,WWW,WWW 2027,Papers,Research track abstracts,2026-10-18,Confirmed,"Dub
 www27-papers,WWW,WWW 2027,Papers,Research track full papers,2026-10-25,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/research-track-papers/,Notification Jan 4
 www27-industry,WWW,WWW 2027,Papers,Industry track papers,2026-10-25,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/call-for-industry-submissions/,
 www27-short,WWW,WWW 2027,Papers,Short papers,2026-11-16,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/research-track-papers/,Abstracts were due Nov 9
+www27-resource,WWW,WWW 2027,Papers,Resource track papers,2026-12-17,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/resource-submissions/,Notification Jan 20
 www27-demos,WWW,WWW 2027,Posters & demos,Demos,2026-11-16,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/demos/,
 www27-ws,WWW,WWW 2027,Workshops,Workshop proposals,2026-09-28,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/workshops/,Workshop paper dates are set by each workshop
-www27-tut,WWW,WWW 2027,Other,Tutorial proposals,2026-10-19,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/tutorials/,
+www27-ws-papers,WWW,WWW 2027,Workshops,Workshop papers (typical),2027-01-04,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/important-dates/,WWW's listed date for accepted workshops' papers; each workshop may set its own. Notification Feb 1
+www27-tut,WWW,WWW 2027,Other,Tutorial proposals,2027-01-04,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/tutorials/,Extended; WWW lists the Jan 4 date as extended. Notification Jan 25
+www27-iif,WWW,WWW 2027,Other,Industry Innovation Forum proposals,2027-01-07,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/industry-innovation-forum/,Extended; notification Jan 31
+www27-showcase,WWW,WWW 2027,Other,Industry Showcase,2027-01-07,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/industry-showcase/,Extended; notification Jan 31
 www27-phd,WWW,WWW 2027,Doctoral & student,PhD Symposium,2027-01-06,Confirmed,"Dublin, May 10–14, 2027",https://www2027.thewebconf.org/phd-symposium/,Notification Feb 1
 www28-papers,WWW,WWW 2028,Papers,Research track full papers,2027-10-15,Estimate,TBA,https://www2027.thewebconf.org/research-track-papers/,Estimate: mid-October as in the 2027 cycle
 facct27-papers,FAccT,FAccT 2027,Papers,Full papers,2026-11-03,Confirmed,"Porto, June 21–24, 2027",https://facctconference.org/2027/cfp.html,Abstracts were due Oct 27
@@ -66,6 +70,7 @@ iclr27-abs,ICLR,ICLR 2027,Papers,Abstracts,2026-09-18,Confirmed,"California, Apr
 iclr27-papers,ICLR,ICLR 2027,Papers,Full papers,2026-09-25,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForPapers,ICLR's author guidelines page still lists Sep 16; its call for papers and dates page say Sep 25. Decisions Dec 16
 iclr27-ws-org,ICLR,ICLR 2027,Workshops,Workshop proposals,2026-10-09,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForWorkshops,
 iclr27-ws-papers,ICLR,ICLR 2027,Workshops,Workshop papers (suggested),2027-02-01,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForWorkshops,ICLR's suggested date; each workshop sets its own. Workshops must notify authors by Feb 26
+iclr27-blog,ICLR,ICLR 2027,Other,Blog post track,2026-12-07,Confirmed,"California, Apr 26–30, 2027",https://iclr.cc/Conferences/2027/CallForBlogPosts,Abstract and post due the same day; notification Mar 1
 iclr28-abs,ICLR,ICLR 2028,Papers,Abstracts,2027-09-17,Estimate,TBA,https://iclr.cc/Conferences/2027/CallForPapers,"Estimate from ICLR 2027 (abstracts Sep 18, papers Sep 25)"
 iclr28-papers,ICLR,ICLR 2028,Papers,Full papers,2027-09-24,Estimate,TBA,https://iclr.cc/Conferences/2027/CallForPapers,"Estimate from ICLR 2027 (abstracts Sep 18, papers Sep 25)"
 aies27-abs,AIES,AIES 2027,Papers,Abstracts,2027-05-13,Estimate,TBA,https://www.aies-conference.com/,Not announced; AIES 2026 took abstracts May 14 and papers May 21
