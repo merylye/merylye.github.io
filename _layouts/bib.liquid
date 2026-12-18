@@ -28,7 +28,7 @@
   </p>
   <div class="links">
     {% if entry.abstract %}
-      <button type="button" class="text-link abstract" aria-expanded="false" aria-controls="abs-{{ entry.key }}">Abs<span class="visually-hidden"> (abstract) for: {{ entry.title }}</span></button>
+      <button type="button" class="text-link abstract" aria-expanded="false" aria-controls="abs-{{ entry.key }}">Abstract<span class="visually-hidden"> for: {{ entry.title }}</span></button>
     {% endif %}
     {% if entry.url %}
       <a class="text-link" href="{{ entry.url }}">URL<span class="visually-hidden"> for: {{ entry.title }}</span></a>
