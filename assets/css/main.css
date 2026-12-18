@@ -247,6 +247,11 @@ ol {
   object-fit: cover;
   border-radius: 4px;
 }
+.profile-links p {
+  margin: 0.875rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
 .name {
   margin: 0;
   font-size: 2rem;
