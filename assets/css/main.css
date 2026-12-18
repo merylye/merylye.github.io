@@ -416,14 +416,10 @@ ol.bibliography > li {
   font-size: 1.125rem;
   color: var(--muted);
 }
-.blog-head img {
-  width: 96px;
-  height: 96px;
-  margin-left: auto;
-}
 .blog-note p {
   margin: 0.5rem 0 0;
-  font-size: 1rem;
+  font-size: 0.875rem;
+  font-style: italic;
 }
 .with-sidebar {
   display: flex;
