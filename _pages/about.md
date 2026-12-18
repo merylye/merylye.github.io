@@ -8,7 +8,10 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
-  more_info:
+  more_info: |
+    [Google Scholar](https://scholar.google.com/citations?user=uoy11ZgAAAAJ&hl=en) <br>
+    [LinkedIn](https://www.linkedin.com/in/meryl-ye-551028171/) <br>
+    merylye [at] cmu [dot] edu
 
 news: false # includes a list of news items
 selected_papers: false # includes a list of papers marked as "selected={true}"
@@ -50,9 +53,3 @@ My work has been supported by a [Sansom Graduate Fellowship](https://sc.cs.cmu.e
 I graduated from Cornell University in 2023 with a B.S. in Computer Science. I am grateful to have worked with [Malte Jung](https://mjung.infosci.cornell.edu/) and [Jon Kleinberg](https://www.cs.cornell.edu/home/kleinber/) in my undergraduate research.
 
 View my CV [here](/assets/pdf/MerylCV.pdf).
-
-<br>
-
-[Google Scholar](https://scholar.google.com/citations?user=uoy11ZgAAAAJ&hl=en) <br>
-[LinkedIn](https://www.linkedin.com/in/meryl-ye-551028171/) <br>
-merylye [at] cmu [dot] edu

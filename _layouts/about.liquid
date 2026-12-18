@@ -15,6 +15,9 @@ layout: default
       <div class="intro-photo">
         {% assign photo = '/assets/img/' | append: page.profile.image %}
         {% include picture.liquid path=photo alt="Meryl Ye" loading="eager" sizes="340px" %}
+        {% if page.profile.more_info %}
+          <div class="profile-links">{{ page.profile.more_info | markdownify }}</div>
+        {% endif %}
       </div>
     {% endif %}
   </div>
