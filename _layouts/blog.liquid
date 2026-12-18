@@ -6,13 +6,13 @@ layout: default
     <div>
       <h1>{{ site.blog_name }}</h1>
       <p>{{ site.blog_description }}</p>
+      {% assign blog_note = content | strip %}
+      {% if blog_note != '' %}
+        <div class="blog-note">{{ blog_note }}</div>
+      {% endif %}
     </div>
     <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="96" height="96">
   </header>
-  {% assign blog_note = content | strip %}
-  {% if blog_note != '' %}
-    <div class="blog-note">{{ blog_note }}</div>
-  {% endif %}
   <div class="with-sidebar">
     <div class="primary">
       <ul class="post-list" id="post-list">

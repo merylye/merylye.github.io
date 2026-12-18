@@ -421,12 +421,9 @@ ol.bibliography > li {
   height: 96px;
   margin-left: auto;
 }
-.blog-note {
-  margin: -0.5rem 0 1.75rem;
-  color: var(--muted);
-}
 .blog-note p {
-  margin: 0;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
 }
 .with-sidebar {
   display: flex;
