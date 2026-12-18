@@ -8,6 +8,10 @@ nav: true
 nav_order: 4
 ---
 
+[Mapping Empirical Research on How Chatbot Design Impacts Users](https://datasociety.net/research-library/mapping-empirical-research-on-how-chatbot-design-impacts-users/) <br>
+**Meryl Ye**, Becca Ricks <br>
+Data & Society. 2026. <br>
+
 [Comment to FDA Docket FDA-2026-N-7874 submitted on behalf of the NSF AI Research Institute on Interaction for AI Assistants (ARIA)](/assets/pdf/comment-fda-2026-n-7874.pdf) <br>
 (Primary author) <br>
 
