@@ -17,13 +17,13 @@ social: false # icon buttons replaced by the plain text links at the end of this
 
 I am a PhD student in the [Software and Societal Systems Department](https://s3d.cmu.edu/) at Carnegie Mellon University's School of Computer Science. I am fortunate to be advised by [Steve Rathje](https://stevenrathje.com/) and [Bob Kraut](https://kraut.hciresearch.info/).
 
-I am broadly interested in how sociotechnical systems shape human behavior. My recent work has focused on how sycophantic AI affects people's beliefs, decisions, and wellbeing.
+I study how sociotechnical systems shape human behavior. My recent work has focused on how sycophantic AI affects people's beliefs, decisions, and wellbeing.
 
 I am also a research assistant with [Data & Society's AI on the Ground team](https://datasociety.net/ai-on-the-ground/), where I study how people use general-purpose AI systems for emotional and mental health support, seeking to understand both the benefits these systems provide and the risks that emerge when they become embedded in care practices.
 
 All of my endeavors are in pursuit of understanding:
 
-- how to build and regulate AI systems so they serve people more effectively and more safely
+- how to build and regulate AI systems so they serve people effectively and safely
 - how to equip people (with information, tools, and agency) to responsibly and safely adopt and use AI, if they choose to do so
 
 My work spans research and public engagement.
@@ -33,7 +33,7 @@ My work spans research and public engagement.
   <li>Valid measures of AI behaviors and their effects</li>
   <li>Field studies and chatlog analysis</li>
   <li>Qualitative and ethnographic studies of AI adoption</li>
-  <li>How people perceive AI, and how marketing and culture shape it</li>
+  <li>How people perceive AI, and how marketing and culture shape those perceptions</li>
   <li>Tools for user transparency and agency</li>
   <li>AI literacy</li>
   <li>Putting research into practice with companies, developers, and policymakers</li>
