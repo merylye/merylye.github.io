@@ -23,7 +23,7 @@ I am also a research assistant with [Data & Society's AI on the Ground team](htt
 
 All of my endeavors are in pursuit of understanding:
 
-- how to build and regulate AI systems so they serve people better and more safely
+- how to build and regulate AI systems so they serve people more effectively and more safely
 - how to equip people (with information, tools, and agency) to responsibly and safely adopt and use AI, if they choose to do so
 
 My work spans research and public engagement.
