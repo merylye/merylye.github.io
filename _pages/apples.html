@@ -41,6 +41,10 @@ nav: false
     // note, row 2 the headings. Each heading becomes a sortable column.
     var SHEET = "https://docs.google.com/spreadsheets/d/1-Rwn1OYF6KiP_4PkO1apg3HtwJB7cj_RHrEeAd2psvs/";
     var CSV = SHEET + "gviz/tq?tqx=out:csv&headers=1&gid=0&range=A2:Z";
+    // Answers to the Google Form land in their own tab. They are added on top of
+    // the ratings above: a new name adds an apple, a known name updates it, the
+    // latest answer wins, and blank answers change nothing.
+    var FORM = SHEET + "gviz/tq?tqx=out:csv&headers=1&gid=263522027&range=A1:Z";
     var table = document.getElementById("ap"), foot = document.getElementById("ap-foot");
     var cols = [], apples = [], sort = 1, asc = false;
 
@@ -66,6 +70,25 @@ nav: false
       return n;
     }
     function round(x) { return Math.round(x * 10) / 10; }
+
+    function key(x) { return (x || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+    function merge(rows, form) {
+      var head = rows[0], fhead = form[0] || [], name = fhead.map(key).indexOf("apple");
+      if (name < 0) return rows;
+      var to = fhead.map(function (h, i) {
+        if (!h || i === name || key(h) === "timestamp") return -1;
+        var at = head.map(key).indexOf(key(h));
+        if (at < 0) { at = head.length; head.push(h); }
+        return at;
+      });
+      form.slice(1).forEach(function (f) {
+        if (!f[name]) return;
+        var row = rows.slice(1).filter(function (r) { return key(r[0]) === key(f[name]); })[0];
+        if (!row) { row = [f[name]]; rows.push(row); }
+        to.forEach(function (at, i) { if (at > 0 && f[i]) row[at] = f[i]; });
+      });
+      return rows;
+    }
 
     function load(rows) {
       var head = rows[0], body = rows.slice(1).filter(function (r) { return r[0]; });
@@ -137,8 +160,11 @@ nav: false
       });
     }
 
-    fetch(CSV).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
-      load(parse(t)); draw();
+    function get(url) {
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parse);
+    }
+    Promise.all([get(CSV), get(FORM).catch(function () { return []; })]).then(function (t) {
+      load(merge(t[0], t[1])); draw();
       foot.textContent = "";
     }).catch(function () {
       foot.textContent = "The apples didn't load. You can still see them in the ";
