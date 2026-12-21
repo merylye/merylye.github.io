@@ -657,6 +657,19 @@ ol.bibliography > li {
   text-align: center;
 }
 
+/* Instagram's own profile embed: header plus two rows of three square tiles */
+.instagram {
+  container-type: inline-size;
+}
+.instagram iframe {
+  display: block;
+  width: 100%;
+  height: calc(158px + 66.67cqw);
+  margin-bottom: 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
 /* ---------- narrow screens ---------- */
 
 @media (max-width: 640px) {
