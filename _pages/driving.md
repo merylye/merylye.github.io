@@ -8,7 +8,7 @@ nav: false
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" />
 
-<div class="post">
+<div class="wrap page">
   <article>
     <div class="dr">
   <div class="dr-sticker">
@@ -331,6 +331,7 @@ nav: false
     gap: 0.85rem;
   }
   .dr-quotes li {
+    overflow-wrap: anywhere;
     position: relative;
     background: var(--bubble);
     border-radius: 10px;
