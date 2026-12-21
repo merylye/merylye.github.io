@@ -13,6 +13,6 @@ children:
     label: apple reviews
     permalink: /apples/
   - title: divider
-  - title: side quests
-    permalink: /other/
+  - title: Rate MY Driving
+    permalink: /driving/
 ---
