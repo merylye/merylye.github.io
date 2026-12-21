@@ -9,7 +9,8 @@ children:
   - title: blog
     permalink: /blog/
   - title: divider
-  - title: apple reviews
+  - title: 🍎
+    label: apple reviews
     permalink: /apples/
   - title: divider
   - title: side quests

@@ -20,7 +20,7 @@
                 {% if child.title == 'divider' %}
                   <li><hr></li>
                 {% else %}
-                  <li><a href="{{ child.permalink | relative_url }}">{{ child.title }}</a></li>
+                  <li><a href="{{ child.permalink | relative_url }}"{% if child.label %} aria-label="{{ child.label }}"{% endif %}>{{ child.title }}</a></li>
                 {% endif %}
               {% endfor %}
             </ul>
