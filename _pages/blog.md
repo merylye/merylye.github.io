@@ -6,3 +6,5 @@ nav: false
 ---
 
 Please feel free to email me thoughts/reactions to my blog posts!
+
+I also post some of my writing on [Substack](https://cowthattypes.substack.com).
