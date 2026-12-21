@@ -13,7 +13,7 @@ children:
     label: apple reviews
     permalink: /apples/
   - title: divider
-  - title: 🚗
+  - title: 🚙
     label: Rate MY Driving
     permalink: /driving/
 ---
