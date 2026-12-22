@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/meryl-hand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/meryl-hand-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=6b3b4cee2f">
+<link rel="stylesheet" href="/assets/css/main.css?v=8c572908bb">
 <link type="application/atom+xml" rel="alternate" href="https://merylye.github.io/feed.xml" title="Meryl Ye" />
 
   </head>
@@ -81,30 +81,35 @@
         
       
     </nav>
-    <button type="button" class="font-switch" id="font-toggle" role="switch" aria-checked="true">
-      <span class="font-switch-label">handwriting</span>
-      <span class="font-switch-track" aria-hidden="true"><span class="font-switch-knob"></span></span>
-    </button>
+    <div class="font-choice" role="group" aria-label="Font">
+      <button type="button" class="font-choice-hand" data-choice="hand" aria-pressed="true">Handwriting</button>
+      <button type="button" data-choice="standard" aria-pressed="false">Plain</button>
+    </div>
   </div>
 </header>
 <script>
-  // Switch the name, headings and menu between Meryl's handwriting font (default) and the standard font.
+  // Two-part font control: handwriting (default) or plain for the name, headings and menu.
   (function () {
     var root = document.documentElement;
-    var btn = document.getElementById("font-toggle");
-    function label() {
-      btn.setAttribute("aria-checked", root.dataset.font === "standard" ? "false" : "true");
+    var buttons = document.querySelectorAll(".font-choice button");
+    function sync() {
+      var standard = root.dataset.font === "standard";
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", (b.dataset.choice === "standard") === standard ? "true" : "false");
+      });
     }
-    label();
-    btn.addEventListener("click", function () {
-      if (root.dataset.font === "standard") {
-        delete root.dataset.font;
-        try { localStorage.removeItem("font"); } catch (e) {}
-      } else {
-        root.dataset.font = "standard";
-        try { localStorage.setItem("font", "standard"); } catch (e) {}
-      }
-      label();
+    sync();
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.choice === "standard") {
+          root.dataset.font = "standard";
+          try { localStorage.setItem("font", "standard"); } catch (e) {}
+        } else {
+          delete root.dataset.font;
+          try { localStorage.removeItem("font"); } catch (e) {}
+        }
+        sync();
+      });
     });
   })();
 
