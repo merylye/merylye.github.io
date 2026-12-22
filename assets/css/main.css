@@ -206,10 +206,10 @@ ol {
 .font-choice {
   display: inline-flex;
   gap: 2px;
-  margin-left: 1.5rem;
-  padding: 3px;
+  margin-left: auto; /* pushed to the far right, apart from the menu */
+  padding: 2px;
   background: #ececec;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 .font-choice button {
   font: inherit;
@@ -220,8 +220,9 @@ ol {
   color: #595959; /* 7:1 on the grey track */
   background: none;
   border: 0;
-  border-radius: 5px;
-  padding: 0.4rem 0.65rem;
+  min-width: 1.9rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 4px;
   cursor: pointer;
 }
 .font-choice .font-choice-hand {
@@ -237,8 +238,10 @@ ol {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   cursor: default;
 }
-.site-nav {
-  margin-left: auto;
+/* Menu sits beside the logo; the font control sits alone on the right */
+.site-header .wrap {
+  justify-content: flex-start;
+  column-gap: 2.5rem;
 }
 @media (max-width: 640px) {
   /* Small screens: switch stays top right beside the logo, menu wraps below */
@@ -267,7 +270,7 @@ ol {
 }
 .dropdown-menu {
   position: absolute;
-  right: 0;
+  left: 0; /* menu is left-aligned, so the dropdown opens to the right */
   top: calc(100% + 0.6rem);
   min-width: 13.75rem;
   background: var(--paper);
