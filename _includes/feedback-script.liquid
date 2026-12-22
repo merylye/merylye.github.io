@@ -13,8 +13,6 @@
       var data = new URLSearchParams();
       data.append(form.dataset.message, text);
       data.append(form.dataset.post, form.dataset.where);
-      var contact = form.contact.value.trim();
-      if (contact && form.dataset.contact) data.append(form.dataset.contact, contact);
       button.disabled = true;
       status.textContent = "Sending…";
       fetch(form.dataset.action, { method: "POST", mode: "no-cors", body: data })
