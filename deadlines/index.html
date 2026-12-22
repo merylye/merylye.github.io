@@ -259,8 +259,11 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
           </details>
         
       
-      <button type="button" class="font-toggle" id="font-toggle">standard font</button>
     </nav>
+    <button type="button" class="font-switch" id="font-toggle" role="switch" aria-checked="true">
+      <span class="font-switch-label">handwriting</span>
+      <span class="font-switch-track" aria-hidden="true"><span class="font-switch-knob"></span></span>
+    </button>
   </div>
 </header>
 <script>
@@ -269,9 +272,7 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
     var root = document.documentElement;
     var btn = document.getElementById("font-toggle");
     function label() {
-      var standard = root.dataset.font === "standard";
-      btn.textContent = standard ? "handwriting font" : "standard font";
-      btn.setAttribute("aria-label", standard ? "Switch headings and menu to Meryl's handwriting font" : "Switch headings and menu to the standard font");
+      btn.setAttribute("aria-checked", root.dataset.font === "standard" ? "false" : "true");
     }
     label();
     btn.addEventListener("click", function () {

@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/meryl-hand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/meryl-hand-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=fb7e76ee7d">
+<link rel="stylesheet" href="/assets/css/main.css?v=6b3b4cee2f">
 <link type="application/atom+xml" rel="alternate" href="https://merylye.github.io/feed.xml" title="Meryl Ye" />
 
   </head>
@@ -76,8 +76,11 @@
           </details>
         
       
-      <button type="button" class="font-toggle" id="font-toggle">standard font</button>
     </nav>
+    <button type="button" class="font-switch" id="font-toggle" role="switch" aria-checked="true">
+      <span class="font-switch-label">handwriting</span>
+      <span class="font-switch-track" aria-hidden="true"><span class="font-switch-knob"></span></span>
+    </button>
   </div>
 </header>
 <script>
@@ -86,9 +89,7 @@
     var root = document.documentElement;
     var btn = document.getElementById("font-toggle");
     function label() {
-      var standard = root.dataset.font === "standard";
-      btn.textContent = standard ? "handwriting font" : "standard font";
-      btn.setAttribute("aria-label", standard ? "Switch headings and menu to Meryl's handwriting font" : "Switch headings and menu to the standard font");
+      btn.setAttribute("aria-checked", root.dataset.font === "standard" ? "false" : "true");
     }
     label();
     btn.addEventListener("click", function () {

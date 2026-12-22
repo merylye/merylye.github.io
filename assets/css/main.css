@@ -202,22 +202,64 @@ ol {
 .site-nav .is-current > summary {
   border-bottom-color: var(--ink);
 }
-.font-toggle {
-  font: inherit;
-  font-family: var(--font-standard); /* shown in the font it switches to */
-  color: var(--ink);
+/* Handwriting on/off switch, top right of the header */
+.font-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1.5rem;
+  padding: 0.25rem 0;
   background: none;
   border: 0;
-  padding: 0 0 2px;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
-html[data-font="standard"] .font-toggle {
-  font-family: var(--font-hand);
+.font-switch-track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: #8a8a8a; /* 3.4:1 against white, so the off state stays visible */
+  transition: background 0.15s;
 }
-.font-toggle:hover {
-  color: var(--muted);
+.font-switch-knob {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+.font-switch[aria-checked="true"] .font-switch-track {
+  background: var(--ink);
+}
+.font-switch[aria-checked="true"] .font-switch-knob {
+  transform: translateX(1.125rem);
+}
+.font-switch:hover .font-switch-track {
+  box-shadow: 0 0 0 2px var(--rule);
+}
+.site-nav {
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  /* Small screens: switch stays top right beside the logo, menu wraps below */
+  .site-header .font-switch {
+    order: 2;
+    margin-left: auto;
+  }
+  .site-header .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
 }
 .dropdown {
   position: relative;
