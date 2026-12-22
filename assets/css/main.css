@@ -212,41 +212,32 @@ ol {
 .site-nav .is-current > summary {
   border-bottom-color: var(--ink);
 }
-/* Two-part font control (Handwriting | Plain), top right of the header */
-.font-choice {
-  display: inline-flex;
-  gap: 2px;
-  margin-left: auto; /* pushed to the far right, apart from the menu */
-  padding: 2px;
-  background: #ececec;
-  border-radius: 6px;
-}
-.font-choice button {
+/* Plain-font push button, top right of the header. Up (default) = handwriting; pressed in = plain. */
+.font-press {
+  margin-left: auto;
+  min-width: 2.25rem;
+  min-height: 1.75rem;
+  padding: 0.3rem 0.5rem;
   font: inherit;
   font-family: var(--font-standard);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
-  color: #595959; /* 7:1 on the grey track */
-  background: none;
-  border: 0;
-  min-width: 1.9rem;
-  padding: 0.35rem 0.45rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.font-choice .font-choice-hand {
-  font-family: var(--font-hand);
-  font-size: 0.95rem;
-}
-.font-choice button:hover {
   color: var(--ink);
-}
-.font-choice button[aria-pressed="true"] {
   background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-  cursor: default;
+  border: 1px solid #8a8a8a;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 #8a8a8a; /* raised */
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
+}
+.font-press:hover {
+  background: var(--tint);
+}
+.font-press[aria-pressed="true"] {
+  background: #e2e2e2;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25); /* pushed in */
+  transform: translateY(2px);
 }
 /* Menu sits beside the logo; the font control sits alone on the right */
 .site-header .wrap {
@@ -255,7 +246,7 @@ ol {
 }
 @media (max-width: 640px) {
   /* Small screens: switch stays top right beside the logo, menu wraps below */
-  .site-header .font-choice {
+  .site-header .font-press {
     order: 2;
     margin-left: auto;
   }

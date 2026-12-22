@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/meryl-hand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/meryl-hand-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=0d2e085011">
+<link rel="stylesheet" href="/assets/css/main.css?v=d618574ac7">
 <link type="application/atom+xml" rel="alternate" href="https://merylye.github.io/feed.xml" title="Meryl Ye" />
 
   </head>
@@ -81,35 +81,29 @@
         
       
     </nav>
-    <div class="font-choice" role="group" aria-label="Font">
-      <button type="button" class="font-choice-hand" data-choice="hand" aria-pressed="true" aria-label="Handwriting font" title="Handwriting font">Aa</button>
-      <button type="button" data-choice="standard" aria-pressed="false" aria-label="Plain font" title="Plain font">Aa</button>
-    </div>
+    <button type="button" class="font-press" id="font-press" aria-pressed="false" aria-label="Plain font" title="Plain font: off">Aa</button>
   </div>
 </header>
 <script>
-  // Two-part font control: handwriting (default) or plain for the name, headings and menu.
+  // One push button: pressed = plain (Atkinson) font, unpressed (default) = handwriting.
   (function () {
     var root = document.documentElement;
-    var buttons = document.querySelectorAll(".font-choice button");
+    var btn = document.getElementById("font-press");
     function sync() {
-      var standard = root.dataset.font === "standard";
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", (b.dataset.choice === "standard") === standard ? "true" : "false");
-      });
+      var plain = root.dataset.font === "standard";
+      btn.setAttribute("aria-pressed", plain ? "true" : "false");
+      btn.title = plain ? "Plain font: on" : "Plain font: off";
     }
     sync();
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (b.dataset.choice === "standard") {
-          root.dataset.font = "standard";
-          try { localStorage.setItem("font", "standard"); } catch (e) {}
-        } else {
-          delete root.dataset.font;
-          try { localStorage.removeItem("font"); } catch (e) {}
-        }
-        sync();
-      });
+    btn.addEventListener("click", function () {
+      if (root.dataset.font === "standard") {
+        delete root.dataset.font;
+        try { localStorage.removeItem("font"); } catch (e) {}
+      } else {
+        root.dataset.font = "standard";
+        try { localStorage.setItem("font", "standard"); } catch (e) {}
+      }
+      sync();
     });
   })();
 
