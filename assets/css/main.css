@@ -59,11 +59,12 @@
   --font-standard: "Atkinson Hyperlegible Next", Arial, Helvetica, sans-serif;
   /* Characters the handwriting font lacks (accents, symbols) fall back to Atkinson. */
   --font-hand: "Meryl Hand", var(--font-standard);
-  --font: var(--font-hand);
+  --font: var(--font-standard);        /* paragraphs and everything else */
+  --font-display: var(--font-hand);    /* name, headings, menu */
 }
 /* Set by the header's font button; the choice is remembered in localStorage. */
 html[data-font="standard"] {
-  --font: var(--font-standard);
+  --font-display: var(--font-standard);
 }
 
 *,
@@ -119,6 +120,13 @@ h1,
 h2,
 h3 {
   line-height: 1.25;
+}
+h1,
+h2,
+h3,
+h4,
+.site-nav {
+  font-family: var(--font-display);
 }
 
 p,

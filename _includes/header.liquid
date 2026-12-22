@@ -34,14 +34,14 @@
   </div>
 </header>
 <script>
-  // Switch between Meryl's handwriting font (default) and the standard font.
+  // Switch the name, headings and menu between Meryl's handwriting font (default) and the standard font.
   (function () {
     var root = document.documentElement;
     var btn = document.getElementById("font-toggle");
     function label() {
       var standard = root.dataset.font === "standard";
       btn.textContent = standard ? "handwriting font" : "standard font";
-      btn.setAttribute("aria-label", standard ? "Switch to Meryl's handwriting font" : "Switch to a standard, easier-to-read font");
+      btn.setAttribute("aria-label", standard ? "Switch headings and menu to Meryl's handwriting font" : "Switch headings and menu to the standard font");
     }
     label();
     btn.addEventListener("click", function () {

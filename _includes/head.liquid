@@ -23,6 +23,7 @@
   try { if (localStorage.getItem("font") === "standard") document.documentElement.dataset.font = "standard"; } catch (e) {}
 </script>
 <link rel="preload" href="{{ '/assets/fonts/meryl-hand-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/meryl-hand-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.css_hash }}">
 {% feed_meta %}
