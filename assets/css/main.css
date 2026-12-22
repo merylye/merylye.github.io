@@ -130,6 +130,16 @@ h4,
 .profile-links {
   font-family: var(--font-display);
 }
+/* Footer, and every bit of text on the blog and apple review pages, follow the font buttons too */
+.site-footer,
+.hand-all,
+.hand-all input,
+.hand-all select,
+.hand-all textarea,
+.hand-all button,
+.hand-all table {
+  font-family: var(--font-display);
+}
 /* Paper titles on the research page are long, so they stay in the standard font. */
 h3.title {
   font-family: var(--font-standard);
