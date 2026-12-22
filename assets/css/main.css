@@ -202,56 +202,47 @@ ol {
 .site-nav .is-current > summary {
   border-bottom-color: var(--ink);
 }
-/* Handwriting on/off switch, top right of the header */
-.font-switch {
+/* Two-part font control (Handwriting | Plain), top right of the header */
+.font-choice {
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  gap: 2px;
   margin-left: 1.5rem;
-  padding: 0.25rem 0;
+  padding: 3px;
+  background: #ececec;
+  border-radius: 7px;
+}
+.font-choice button {
+  font: inherit;
+  font-family: var(--font-standard);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #595959; /* 7:1 on the grey track */
   background: none;
   border: 0;
-  color: var(--ink);
-  font: inherit;
-  font-family: var(--font-display);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  border-radius: 5px;
+  padding: 0.4rem 0.65rem;
   cursor: pointer;
 }
-.font-switch-track {
-  position: relative;
-  width: 2.5rem;
-  height: 1.375rem;
-  border-radius: 999px;
-  background: #8a8a8a; /* 3.4:1 against white, so the off state stays visible */
-  transition: background 0.15s;
+.font-choice .font-choice-hand {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
 }
-.font-switch-knob {
-  position: absolute;
-  top: 0.1875rem;
-  left: 0.1875rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
+.font-choice button:hover {
+  color: var(--ink);
+}
+.font-choice button[aria-pressed="true"] {
   background: var(--paper);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s;
-}
-.font-switch[aria-checked="true"] .font-switch-track {
-  background: var(--ink);
-}
-.font-switch[aria-checked="true"] .font-switch-knob {
-  transform: translateX(1.125rem);
-}
-.font-switch:hover .font-switch-track {
-  box-shadow: 0 0 0 2px var(--rule);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  cursor: default;
 }
 .site-nav {
   margin-left: auto;
 }
 @media (max-width: 640px) {
   /* Small screens: switch stays top right beside the logo, menu wraps below */
-  .site-header .font-switch {
+  .site-header .font-choice {
     order: 2;
     margin-left: auto;
   }
