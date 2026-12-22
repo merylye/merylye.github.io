@@ -6,8 +6,7 @@
 {% assign ff = site.feedback_form %}
 {% if ff.id and ff.id != '' %}
 <section class="feedback{% if include.compact %} feedback-compact{% endif %}" id="note-{{ include.where }}" aria-labelledby="feedback-title-{{ include.where }}">
-  <h2 id="feedback-title-{{ include.where }}">Leave a note</h2>
-  <p class="feedback-hint">Thoughts, comments, reactions. No name or email needed, and only I can read it.</p>
+  <h2 id="feedback-title-{{ include.where }}">Leave me a note</h2>
   <form class="feedback-form" data-action="https://docs.google.com/forms/d/e/{{ ff.id }}/formResponse"
         data-message="{{ ff.message_entry }}" data-post="{{ ff.post_entry }}" data-where="{{ include.post | default: 'Blog page' | escape }}">
     <label class="visually-hidden" for="feedback-msg-{{ include.where }}">Your note</label>
