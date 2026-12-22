@@ -125,8 +125,14 @@ h1,
 h2,
 h3,
 h4,
-.site-nav {
+.site-nav,
+.pronouns,
+.profile-links {
   font-family: var(--font-display);
+}
+/* Paper titles on the research page are long, so they stay in the standard font. */
+h3.title {
+  font-family: var(--font-standard);
 }
 
 p,
