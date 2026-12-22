@@ -4,6 +4,7 @@
   document.querySelectorAll(".feedback-form").forEach(function (form) {
     var status = form.querySelector(".feedback-status");
     var button = form.querySelector("button");
+    form.message.addEventListener("input", function () { status.textContent = ""; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = form.message.value.trim();
@@ -12,6 +13,8 @@
       var data = new URLSearchParams();
       data.append(form.dataset.message, text);
       data.append(form.dataset.post, form.dataset.where);
+      var contact = form.contact.value.trim();
+      if (contact && form.dataset.contact) data.append(form.dataset.contact, contact);
       button.disabled = true;
       status.textContent = "Sending…";
       fetch(form.dataset.action, { method: "POST", mode: "no-cors", body: data })

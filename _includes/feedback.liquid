@@ -1,17 +1,19 @@
 {% comment %}
   Anonymous note box. Messages go to Meryl's "Blog reactions" Google Form (and its Sheet).
-  Nothing identifying is sent: only the message and which page it was written on.
+  Only the message, the optional name/contact the visitor types, and the page title are sent.
   Shown only once feedback_form is filled in _config.yml.
 {% endcomment %}
 {% assign ff = site.feedback_form %}
 {% if ff.id and ff.id != '' %}
-<section class="feedback{% if include.compact %} feedback-compact{% endif %}" aria-labelledby="feedback-title-{{ include.where }}">
-  <h2 id="feedback-title-{{ include.where }}">Leave an anonymous note</h2>
-  <p class="feedback-hint">Thoughts, comments, reactions. No name or email needed, and only I can read it.</p>
+<section class="feedback{% if include.compact %} feedback-compact{% endif %}" id="note-{{ include.where }}" aria-labelledby="feedback-title-{{ include.where }}">
+  <h2 id="feedback-title-{{ include.where }}">Leave a note</h2>
+  <p class="feedback-hint">Thoughts, comments, reactions. Only I can read it, and your name is optional.</p>
   <form class="feedback-form" data-action="https://docs.google.com/forms/d/e/{{ ff.id }}/formResponse"
-        data-message="{{ ff.message_entry }}" data-post="{{ ff.post_entry }}" data-where="{{ include.post | default: 'Blog page' | escape }}">
+        data-message="{{ ff.message_entry }}" data-post="{{ ff.post_entry }}" data-contact="{{ ff.contact_entry }}" data-where="{{ include.post | default: 'Blog page' | escape }}">
     <label class="visually-hidden" for="feedback-msg-{{ include.where }}">Your note</label>
     <textarea id="feedback-msg-{{ include.where }}" name="message" rows="{% if include.compact %}3{% else %}4{% endif %}" maxlength="5000" required placeholder="Write a note…"></textarea>
+    <label class="feedback-contact-label" for="feedback-contact-{{ include.where }}">Your name or contact <span>(optional)</span></label>
+    <input class="feedback-contact" id="feedback-contact-{{ include.where }}" name="contact" type="text" maxlength="200" autocomplete="off">
     <div class="feedback-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button type="submit">Send</button>
     <p class="feedback-status" role="status" aria-live="polite"></p>
