@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/meryl-hand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/meryl-hand-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=d618574ac7">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa358b6ba1">
 <link type="application/atom+xml" rel="alternate" href="https://merylye.github.io/feed.xml" title="Meryl Ye" />
 
   </head>
@@ -140,6 +140,22 @@ But I’ve realized that this year has had a lot of changes.
 I’m not just navigating grad school. I’m navigating how to be an adult. I previously lived in a dorm for college, where I had access to a dining hall. And all I had to clean was a small room with a bed and desk. And do laundry. 
 Now, I have to regularly cook and clean for myself, buy groceries, and do laundry. So not only am I navigating grad school. I’m navigating becoming an adult. I know my peers are doing this as well, but I think it’s still impressive for me.</p>
 </div>
+      
+
+
+<section class="feedback" id="note-post" aria-labelledby="feedback-title-post">
+  <h2 id="feedback-title-post">Leave me a note</h2>
+  <form class="feedback-form" data-action="https://docs.google.com/forms/d/e/1FAIpQLSeCTmWwGzOGCV_ADN7TjgDUhrKl4POP4eD1BLxUGXBNWSMjLA/formResponse"
+        data-message="entry.1105596576" data-post="entry.2101815500" data-where="Adulting">
+    <label class="visually-hidden" for="feedback-msg-post">Your note</label>
+    <textarea id="feedback-msg-post" name="message" rows="4" maxlength="5000" required placeholder="Write a note…"></textarea>
+    <div class="feedback-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit">Send</button>
+    <p class="feedback-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+
       <nav class="prev-next" aria-label="More posts">
         <a href="/blog/2025/blog2/">← Losing steam</a>
         <a href="/blog/2025/blog4/">Excited for summer →</a>
@@ -281,6 +297,36 @@ Now, I have to regularly cook and clean for myself, buy groceries, and do laundr
   <div class="wrap">© Copyright 2026 Meryl Ye. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
 </div>
 </footer>
+
+    <script>
+  // Send anonymous notes to the Google Form. The form can't reply to this page,
+  // so a sent request counts as delivered; a network failure shows an error.
+  document.querySelectorAll(".feedback-form").forEach(function (form) {
+    var status = form.querySelector(".feedback-status");
+    var button = form.querySelector("button");
+    form.message.addEventListener("input", function () { status.textContent = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = form.message.value.trim();
+      if (!text) return;
+      if (form.website.value) { form.reset(); return; } // filled in by a spam bot
+      var data = new URLSearchParams();
+      data.append(form.dataset.message, text);
+      data.append(form.dataset.post, form.dataset.where);
+      button.disabled = true;
+      status.textContent = "Sending…";
+      fetch(form.dataset.action, { method: "POST", mode: "no-cors", body: data })
+        .then(function () {
+          form.reset();
+          status.textContent = "Thank you! Your note was sent.";
+        })
+        .catch(function () {
+          status.textContent = "Sorry, that didn't send. Please try again in a moment.";
+        })
+        .finally(function () { button.disabled = false; });
+    });
+  });
+</script>
 
     
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT8RP8QD69"></script>
