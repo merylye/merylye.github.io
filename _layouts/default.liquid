@@ -5,7 +5,9 @@
   </head>
   <body>
     {% include header.liquid %}
-    <main id="content">{{ content }}</main>
+    {% assign hand_all = false %}
+    {% if page.layout == 'blog' or page.layout == 'post' or page.layout == 'archive-tag' or page.permalink == '/apples/' %}{% assign hand_all = true %}{% endif %}
+    <main id="content"{% if hand_all %} class="hand-all"{% endif %}>{{ content }}</main>
     {% include footer.liquid %}
     {% include analytics.liquid %}
   </body>
