@@ -133,6 +133,6 @@ imagemagick:
 
 # Anonymous notes on the blog (Google Form "Blog reactions"). Leave id empty to hide the box.
 feedback_form:
-  id: ""
-  message_entry: ""
-  post_entry: ""
+  id: "1FAIpQLSeCTmWwGzOGCV_ADN7TjgDUhrKl4POP4eD1BLxUGXBNWSMjLA"
+  message_entry: "entry.1105596576"
+  post_entry: "entry.2101815500"
