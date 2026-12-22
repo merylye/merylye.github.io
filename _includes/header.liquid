@@ -1,4 +1,8 @@
 {% assign nav_pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+<script>
+  // Pick one of six hand-drawn underlines so the menu line varies a little each visit.
+  document.documentElement.dataset.squiggle = 1 + Math.floor(Math.random() * 6);
+</script>
 <header class="site-header">
   <div class="wrap">
     <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
