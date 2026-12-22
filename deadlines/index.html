@@ -259,10 +259,33 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
           </details>
         
       
+      <button type="button" class="font-toggle" id="font-toggle">standard font</button>
     </nav>
   </div>
 </header>
 <script>
+  // Switch the name, headings and menu between Meryl's handwriting font (default) and the standard font.
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("font-toggle");
+    function label() {
+      var standard = root.dataset.font === "standard";
+      btn.textContent = standard ? "handwriting font" : "standard font";
+      btn.setAttribute("aria-label", standard ? "Switch headings and menu to Meryl's handwriting font" : "Switch headings and menu to the standard font");
+    }
+    label();
+    btn.addEventListener("click", function () {
+      if (root.dataset.font === "standard") {
+        delete root.dataset.font;
+        try { localStorage.removeItem("font"); } catch (e) {}
+      } else {
+        root.dataset.font = "standard";
+        try { localStorage.setItem("font", "standard"); } catch (e) {}
+      }
+      label();
+    });
+  })();
+
   // Close the "more" menu when clicking elsewhere or pressing Escape.
   document.addEventListener("click", function (e) {
     document.querySelectorAll("details.dropdown[open]").forEach(function (d) {

@@ -1,5 +1,24 @@
 /* Meryl Ye's site theme. Plain CSS: no build step, no framework. */
 
+/* Meryl's handwriting, the site's default font. Bold covers weights 600-700.
+   size-adjust enlarges it so its small lowercase reads at about the same size as Atkinson's. */
+@font-face {
+  font-family: "Meryl Hand";
+  src: url("../fonts/meryl-hand-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 120%;
+}
+@font-face {
+  font-family: "Meryl Hand";
+  src: url("../fonts/meryl-hand-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 120%;
+}
+
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
@@ -37,7 +56,15 @@
   --paper: #ffffff;
   --page: 72.5rem; /* 1160px */
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --font: "Atkinson Hyperlegible Next", Arial, Helvetica, sans-serif;
+  --font-standard: "Atkinson Hyperlegible Next", Arial, Helvetica, sans-serif;
+  /* Characters the handwriting font lacks (accents, symbols) fall back to Atkinson. */
+  --font-hand: "Meryl Hand", var(--font-standard);
+  --font: var(--font-standard);        /* paragraphs and everything else */
+  --font-display: var(--font-hand);    /* name, headings, menu */
+}
+/* Set by the header's font button; the choice is remembered in localStorage. */
+html[data-font="standard"] {
+  --font-display: var(--font-standard);
 }
 
 *,
@@ -93,6 +120,19 @@ h1,
 h2,
 h3 {
   line-height: 1.25;
+}
+h1,
+h2,
+h3,
+h4,
+.site-nav,
+.pronouns,
+.profile-links {
+  font-family: var(--font-display);
+}
+/* Paper titles on the research page are long, so they stay in the standard font. */
+h3.title {
+  font-family: var(--font-standard);
 }
 
 p,
@@ -161,6 +201,23 @@ ol {
 .site-nav a[aria-current="page"],
 .site-nav .is-current > summary {
   border-bottom-color: var(--ink);
+}
+.font-toggle {
+  font: inherit;
+  font-family: var(--font-standard); /* shown in the font it switches to */
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0 0 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-font="standard"] .font-toggle {
+  font-family: var(--font-hand);
+}
+.font-toggle:hover {
+  color: var(--muted);
 }
 .dropdown {
   position: relative;
