@@ -130,3 +130,9 @@ imagemagick:
     - ".png"
   output_formats:
     webp: "-quality 85"
+
+# Anonymous notes on the blog (Google Form "Blog reactions"). Leave id empty to hide the box.
+feedback_form:
+  id: ""
+  message_entry: ""
+  post_entry: ""

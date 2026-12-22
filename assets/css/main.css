@@ -853,3 +853,74 @@ ol.bibliography > li {
   font-size: 1rem;
   line-height: 1.55;
 }
+
+/* ---------- anonymous notes on the blog ---------- */
+
+.feedback {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--tint);
+  border-radius: 6px;
+}
+.feedback h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+.feedback-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.feedback textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  resize: vertical;
+}
+.feedback button {
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.feedback button:hover {
+  background: #333;
+}
+.feedback button[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.feedback-status {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+.feedback-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.feedback-compact {
+  margin: 0 0 1.75rem;
+  padding: 1rem;
+}
+.feedback-compact h2 {
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}

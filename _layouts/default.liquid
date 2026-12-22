@@ -9,6 +9,7 @@
     {% if page.layout == 'blog' or page.layout == 'post' or page.layout == 'archive-tag' or page.permalink == '/apples/' %}{% assign hand_all = true %}{% endif %}
     <main id="content"{% if hand_all %} class="hand-all"{% endif %}>{{ content }}</main>
     {% include footer.liquid %}
+    {% if page.layout == 'blog' or page.layout == 'post' %}{% include feedback-script.liquid %}{% endif %}
     {% include analytics.liquid %}
   </body>
 </html>
