@@ -136,3 +136,7 @@ feedback_form:
   id: "1FAIpQLSeCTmWwGzOGCV_ADN7TjgDUhrKl4POP4eD1BLxUGXBNWSMjLA"
   message_entry: "entry.1105596576"
   post_entry: "entry.2101815500"
+
+# Header "Aa" button that lets visitors switch handwritten text to the plain font.
+# Set to true to bring it back.
+font_toggle: false

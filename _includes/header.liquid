@@ -34,10 +34,11 @@
         {% endif %}
       {% endfor %}
     </nav>
-    <button type="button" class="font-press" id="font-press" aria-pressed="false" aria-label="Plain font" title="Plain font: off">Aa</button>
+    {% if site.font_toggle %}<button type="button" class="font-press" id="font-press" aria-pressed="false" aria-label="Plain font" title="Plain font: off">Aa</button>{% endif %}
   </div>
 </header>
 <script>
+{% if site.font_toggle %}
   // One push button: pressed = plain (Atkinson) font, unpressed (default) = handwriting.
   (function () {
     var root = document.documentElement;
@@ -59,6 +60,7 @@
       sync();
     });
   })();
+{% endif %}
 
   // Close the "more" menu when clicking elsewhere or pressing Escape.
   document.addEventListener("click", function (e) {
