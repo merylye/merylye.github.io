@@ -12,6 +12,14 @@
 }
 @font-face {
   font-family: "Meryl Hand";
+  src: url("../fonts/meryl-hand-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 120%;
+}
+@font-face {
+  font-family: "Meryl Hand";
   src: url("../fonts/meryl-hand-700.woff2") format("woff2");
   font-weight: 600 700;
   font-style: normal;
@@ -201,6 +209,10 @@ ol {
   gap: 0.5rem 1.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
+}
+/* Menu in handwriting uses the medium weight, between regular and bold */
+html:not([data-font="standard"]) .site-nav {
+  font-weight: 500;
 }
 .site-nav a,
 .site-nav summary {
