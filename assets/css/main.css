@@ -210,8 +210,10 @@ ol {
   font-size: 0.9375rem;
   font-weight: 600;
 }
-/* Menu in handwriting uses the medium weight, between regular and bold */
-html:not([data-font="standard"]) .site-nav {
+/* Menu and blog titles in handwriting use the medium weight, between regular and bold */
+html:not([data-font="standard"]) .site-nav,
+html:not([data-font="standard"]) .post-list h2,
+html:not([data-font="standard"]) .post-header h1 {
   font-weight: 500;
 }
 .site-nav a,
