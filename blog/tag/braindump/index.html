@@ -11,10 +11,7 @@
 
 <link rel="canonical" href="https://merylye.github.io/blog/tag/braindump/">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<script>
-  // Apply a visitor's saved font choice before the page draws, so it doesn't flash.
-  try { if (localStorage.getItem("font") === "standard") document.documentElement.dataset.font = "standard"; } catch (e) {}
-</script>
+
 <link rel="preload" href="/assets/fonts/meryl-hand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/meryl-hand-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,31 +78,11 @@
         
       
     </nav>
-    <button type="button" class="font-press" id="font-press" aria-pressed="false" aria-label="Plain font" title="Plain font: off">Aa</button>
+    
   </div>
 </header>
 <script>
-  // One push button: pressed = plain (Atkinson) font, unpressed (default) = handwriting.
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById("font-press");
-    function sync() {
-      var plain = root.dataset.font === "standard";
-      btn.setAttribute("aria-pressed", plain ? "true" : "false");
-      btn.title = plain ? "Plain font: on" : "Plain font: off";
-    }
-    sync();
-    btn.addEventListener("click", function () {
-      if (root.dataset.font === "standard") {
-        delete root.dataset.font;
-        try { localStorage.removeItem("font"); } catch (e) {}
-      } else {
-        root.dataset.font = "standard";
-        try { localStorage.setItem("font", "standard"); } catch (e) {}
-      }
-      sync();
-    });
-  })();
+
 
   // Close the "more" menu when clicking elsewhere or pressing Escape.
   document.addEventListener("click", function (e) {

@@ -264,31 +264,11 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
         
       
     </nav>
-    <button type="button" class="font-press" id="font-press" aria-pressed="false" aria-label="Plain font" title="Plain font: off">Aa</button>
+    
   </div>
 </header>
 <script>
-  // One push button: pressed = plain (Atkinson) font, unpressed (default) = handwriting.
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById("font-press");
-    function sync() {
-      var plain = root.dataset.font === "standard";
-      btn.setAttribute("aria-pressed", plain ? "true" : "false");
-      btn.title = plain ? "Plain font: on" : "Plain font: off";
-    }
-    sync();
-    btn.addEventListener("click", function () {
-      if (root.dataset.font === "standard") {
-        delete root.dataset.font;
-        try { localStorage.removeItem("font"); } catch (e) {}
-      } else {
-        root.dataset.font = "standard";
-        try { localStorage.setItem("font", "standard"); } catch (e) {}
-      }
-      sync();
-    });
-  })();
+
 
   // Close the "more" menu when clicking elsewhere or pressing Escape.
   document.addEventListener("click", function (e) {
