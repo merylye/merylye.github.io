@@ -148,6 +148,10 @@ h4,
 .hand-all table {
   font-family: var(--font-display);
 }
+/* Google Scholar and LinkedIn links in the standard font; the email line stays handwritten */
+.profile-links a {
+  font-family: var(--font-standard);
+}
 /* Paper titles on the research page are long, so they stay in the standard font. */
 h3.title {
   font-family: var(--font-standard);
