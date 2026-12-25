@@ -774,6 +774,12 @@ ol.bibliography > li {
 .post-body figure {
   margin: 0;
 }
+.post-body img.img-small {
+  display: block;
+  width: 60%;
+  min-width: min(100%, 18rem);
+  margin: 0 auto;
+}
 .img-fluid {
   max-width: 100%;
   height: auto;
