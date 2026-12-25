@@ -714,6 +714,13 @@ ol.bibliography > li {
   font-size: 1.125rem;
   line-height: 1.75;
 }
+/* Post text in the standard font; headings and captions inside a post stay handwritten */
+.hand-all .post-body {
+  font-family: var(--font-standard);
+}
+.hand-all .post-body :is(h1, h2, h3, h4, h5, h6, .caption, figcaption) {
+  font-family: var(--font-display);
+}
 .post-body h2 {
   font-size: 1.5rem;
   font-weight: 600;
