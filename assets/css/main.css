@@ -731,6 +731,18 @@ ol.bibliography > li {
   font-weight: 600;
   margin: 1.5rem 0 0.5rem;
 }
+/* Opt-in per post with `plain_headings: true` in the front matter: headings and
+   captions drop the handwriting and sit at body size and weight, so the space above
+   a heading is what marks the section. Headings need naming explicitly here, or the
+   global h1-h4 font-family rule wins over inheritance from .post-body. */
+.post-body.plain-headings :is(h1, h2, h3, h4, h5, h6, .caption, figcaption) {
+  font-family: var(--font-standard);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+.post-body.plain-headings :is(.caption, figcaption) {
+  font-size: 0.9375rem;
+}
 .post-body blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;
