@@ -741,6 +741,12 @@ ol.bibliography > li {
   font-weight: 400;
   font-style: normal;
 }
+/* Opt in from markdown with a kramdown IAL (`{: .hand}` on the line after a
+   paragraph) to set a passage in the handwriting at the surrounding text's size. */
+.post-body .hand {
+  font-family: var(--font-display);
+  font-style: normal;
+}
 .post-body blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;
