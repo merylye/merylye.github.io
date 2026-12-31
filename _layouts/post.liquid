@@ -15,7 +15,7 @@ layout: default
           </ul>
         {% endif %}
       </header>
-      <div class="post-body{% if page.plain_headings %} plain-headings{% endif %}">{{ content }}</div>
+      <div class="post-body{% if page.regular_headings %} regular-headings{% endif %}">{{ content }}</div>
       {% include feedback.liquid where="post" post=page.title %}
       <nav class="prev-next" aria-label="More posts">
         {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span class="muted">first post</span>{% endif %}
