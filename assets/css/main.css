@@ -921,6 +921,16 @@ ol.bibliography > li {
   font-size: 1rem;
   line-height: 1.55;
 }
+/* Start the second column at this item rather than where the browser balances
+   the heights, which in a narrow band of widths drops the last research item
+   into the right column. Only from the width where the list is genuinely two
+   columns: below that it collapses to one list, and forcing a break there would
+   push a phantom second column off the side of the screen. */
+@media (min-width: 40rem) {
+  .two-col li.col-start {
+    break-before: column;
+  }
+}
 
 /* ---------- anonymous notes on the blog ---------- */
 

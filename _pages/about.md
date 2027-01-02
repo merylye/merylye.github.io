@@ -37,8 +37,8 @@ My work spans research and public engagement.
   <li>Field studies and chatlog analysis</li>
   <li>Qualitative and ethnographic studies of AI adoption</li>
   <li>Tools for user transparency and agency</li>
-  <li>AI literacy</li>
-  <li>Putting research into practice with companies, developers, policymakers, clinicians, therapists, and teachers</li>
+  <li class="col-start">Putting research into practice with companies, developers, policymakers, clinicians, therapists, and teachers</li>
+  <li>Providing AI literacy programming and resources to the general public, particularly younger audiences</li>
   <li>Mentoring junior researchers</li>
 </ul>
 
